@@ -1,0 +1,60 @@
+<section class="p3" id="plan" aria-label="Plan 3D du bâtiment">
+  <div class="p3-app">
+    <aside class="p3-guide">
+      <button type="button" class="p3-sheet" aria-label="Agrandir ou réduire la liste"><i></i></button>
+      <div class="p3-gh">
+        <p class="eyebrow">Le bâtiment</p>
+        <h1 class="p3-title">Trouve ton chemin</h1>
+        <label class="p3-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" placeholder="Toilettes, bar, La Fosse…" aria-label="Rechercher une zone" autocomplete="off"></label>
+        <div class="p3-qw"><button type="button" class="p3-qa l" aria-label="Filtres précédents" hidden><span>‹</span></button><div class="p3-quick" role="group" aria-label="Accès rapide"></div><button type="button" class="p3-qa r" aria-label="Filtres suivants"><span>›</span></button></div>
+      </div>
+      <div class="p3-gb" aria-live="polite"></div>
+    </aside>
+    <div class="p3-stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="p3-vig"></div>
+      <div class="p3-labels"></div>
+      <div class="p3-top"><button type="button" class="p3-fsx" aria-label="Quitter le plein écran">✕</button><button type="button" class="p3-back" hidden>← Tout le bâtiment</button><span class="p3-where">Tout le bâtiment</span></div>
+      <aside class="p3-zcard" hidden aria-live="polite" aria-label="Fiche de la zone"></aside>
+      <div class="p3-ctrl" role="group" aria-label="Contrôles de la vue">
+        <button type="button" data-c="l" aria-label="Tourner à gauche"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button>
+        <button type="button" data-c="r" aria-label="Tourner à droite"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></button>
+        <span></span>
+        <button type="button" data-c="in" aria-label="Zoomer"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" data-c="out" aria-label="Dézoomer"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <span></span>
+        <button type="button" data-c="home" aria-label="Recentrer"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg></button>
+      </div>
+      <ul class="p3-legend" aria-label="Légende">
+        <li data-cat="scene"><i></i>Scènes</li><li data-cat="art"><i></i>Art</li><li data-cat="food"><i></i>Bar & food</li><li data-cat="service"><i></i>Services</li><li data-cat="secu"><i></i>Sécurité</li>
+      </ul>
+      <p class="p3-hint"><span class="d">Clique sur un point ou une zone · glisse pour tourner</span><span class="m">Glisse pour tourner · pince pour zoomer</span></p>
+      <button type="button" class="p3-fsb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Explorer le bâtiment</button>
+      <div class="p3-fallback">
+        <img src="img/p/hero-batiment.webp" alt="Le bâtiment du festival, la nuit, éclairé en vert et violet">
+        <p>Le plan 3D a besoin de WebGL, indisponible sur ce navigateur. Toutes les zones sont listées à gauche et ci-dessous.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="zones">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow">Toutes les zones</p><h2 class="h2">Ce que tu trouves, étage par étage</h2></div>
+      <div class="chips" id="zf" role="group" aria-label="Filtrer les zones"></div>
+    </div>
+    <div class="zgrid" id="zgrid"></div>
+  </div>
+</section>
+
+<section class="sec alt" id="securite">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">Sécurité</p><h2 class="h2">Le bâtiment est condamné, pas toi</h2><p class="lead">Le site est validé par un bureau de contrôle. Les étages ouverts sont sécurisés, les autres sont fermés.</p></div></div>
+    <div class="safe">
+      <div class="card rise"><span class="si rd">{{i:fleche}}</span><h3 class="h3">Trois sorties de secours</h3><p class="mute">L’entrée principale, la porte ouest et la porte de La Cour. Deux escaliers desservent tous les étages ouverts.</p><button type="button" class="tlink" data-zone="sorties">Voir sur le plan →</button></div>
+      <div class="card rise" data-d=".08"><span class="si rd">{{i:lieu}}</span><h3 class="h3">Point de rassemblement</h3><p class="mute">Le parking face à l’entrée. En cas d’évacuation, suis les équipes en gilet noir.</p><button type="button" class="tlink" data-zone="rassemblement">Voir sur le plan →</button></div>
+      <div class="card rise" data-d=".16"><span class="si">{{i:secours}}</span><h3 class="h3">Secours 48 h / 48</h3><p class="mute">Poste de secours au rez-de-chaussée, équipe de prévention dans chaque étage, eau gratuite au 2e.</p><button type="button" class="tlink" data-zone="secours">Voir sur le plan →</button></div>
+    </div>
+  </div>
+</section>

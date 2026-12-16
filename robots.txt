@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /src/
+Sitemap: https://titouanltl.github.io/sursis48/sitemap.xml

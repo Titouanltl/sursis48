@@ -1,0 +1,113 @@
+<section class="adm" id="adm">
+  <div class="gate card" id="gate">
+    <img src="img/logo/logo-blanc.webp" alt="" width="70" height="58">
+    <p class="eyebrow">Espace organisateur</p>
+    <h1 class="h2">Back-office SURSIS // 48</h1>
+    <p class="mute" id="gWait">Connexion à la base…</p>
+    <form id="gf" class="gform" hidden>
+      <p class="mute">Accès réservé à l’équipe. Pour la démonstration du projet, le code est <b>4848</b>.</p>
+      <div class="row"><label class="sr" for="gc">Code d’accès</label><input class="inp" id="gc" inputmode="numeric" autocomplete="off" placeholder="Code" maxlength="8"><button class="btn">Entrer <span class="ar">→</span></button></div>
+    </form>
+    <form id="gl" class="gform" hidden>
+      <p class="mute">Connecte-toi avec un compte de l’équipe organisatrice.</p>
+      <div class="field"><label for="glE">Email</label><input class="inp" id="glE" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="glP">Mot de passe</label><input class="inp" id="glP" type="password" autocomplete="current-password" required></div>
+      <button class="btn">Se connecter <span class="ar">→</span></button>
+    </form>
+    <p class="acc-err" id="ge" role="alert"></p>
+    <p class="adm-mode" id="gMode" hidden><i></i><span></span></p>
+  </div>
+
+  <div class="bo" id="dash" hidden>
+    <aside class="bo-side" id="boSide">
+      <div class="bo-brand"><img src="img/logo/logo-blanc.webp" alt="" width="40" height="33"><div><b>Back-office</b><small id="boWho"></small></div></div>
+      <nav class="bo-nav" aria-label="Sections du back-office">
+        <a href="#vue" data-s="vue"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 7h6V4h-6z"/></svg>Vue d’ensemble</a>
+        <a href="#billets" data-s="billets"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/></svg>Billetterie</a>
+        <a href="#boutique" data-s="boutique"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Boutique <i id="bTodo"></i></a>
+        <a href="#stock" data-s="stock"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/></svg>Stock <i id="bLow"></i></a>
+        <a href="#experiences" data-s="experiences"><svg viewBox="0 0 24 24"><path d="m18 3 3 3-9 9-3-3z"/><path d="M9 12c-3 0-5 2-5 5 0 2-1 3-2 3 4 1 9 0 9-5"/></svg>Expériences</a>
+        <a href="#messages" data-s="messages"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>Messages <i id="bMsg"></i></a>
+        <a href="#newsletter" data-s="newsletter"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Newsletter</a>
+        <a href="#comptes" data-s="comptes"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg>Comptes</a>
+        <a href="#donnees" data-s="donnees"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Données</a>
+      </nav>
+      <div class="bo-foot"><p class="adm-mode" id="dMode"><i></i><span></span></p><p class="mute small" id="live">Connexion…</p><div class="row"><a class="btn ghost sm" href="index.html">Voir le site</a><button class="btn sm" type="button" id="lock">Déconnexion</button></div></div>
+    </aside>
+
+    <div class="bo-main">
+      <button class="bo-burger btn ghost sm" type="button" id="boMenu" aria-controls="boSide" aria-expanded="false">☰ Sections</button>
+
+      <section class="bo-sec" data-sec="vue">
+        <header class="bo-h"><h1 class="h2">Vue d’ensemble</h1><p class="mute">Les chiffres clés du festival en direct, et ce qu’il reste à faire aujourd’hui.</p></header>
+        <div class="kpis" id="kpis"></div>
+        <div class="dgrid">
+          <div class="card dp"><h2 class="h3">À faire</h2><p class="mute small">Ce qui attend une action de l’équipe.</p><ul class="todo" id="todo"></ul></div>
+          <div class="card dp"><h2 class="h3">Ventes des 14 derniers jours</h2><p class="mute small">Chiffre d’affaires par jour, billets et boutique.</p><div class="chart" id="chart"></div><p class="legend"><span class="l1">Billets</span><span class="l2">Boutique</span></p></div>
+        </div>
+        <div class="card dp"><h2 class="h3">Dernière activité</h2><div class="feed" id="feed"></div></div>
+      </section>
+
+      <section class="bo-sec" data-sec="billets" hidden>
+        <header class="bo-h"><h1 class="h2">Billetterie</h1><p class="mute">Les Laissez-Passer vendus. Chaque créneau d’arrivée est limité à 500 personnes pour la sécurité du bâtiment.</p></header>
+        <div class="kpis" id="tk"></div>
+        <div class="dgrid">
+          <div class="card dp"><h2 class="h3">Remplissage des créneaux</h2><div id="slots"></div></div>
+          <div class="card dp"><h2 class="h3">Ventes par pass</h2><div id="prods"></div></div>
+        </div>
+        <div class="card dp"><div class="dp-h"><h2 class="h3">Toutes les commandes de billets</h2><input class="inp adm-search" id="tq" placeholder="Rechercher un nom, un email, un n°" aria-label="Rechercher"></div><div class="tbl" id="tt"></div></div>
+      </section>
+
+      <section class="bo-sec" data-sec="boutique" hidden>
+        <header class="bo-h"><h1 class="h2">Boutique</h1><p class="mute">Les commandes de merch. Change le statut au fil de la préparation : le client reçoit un email à chaque étape et voit le suivi dans son compte.</p></header>
+        <div class="kpis" id="bk"></div>
+        <div class="card dp"><div class="dp-h"><h2 class="h3">Commandes</h2><div class="adm-tools"><input class="inp adm-search" id="bq" placeholder="N°, nom ou email" aria-label="Rechercher une commande"><select class="inp adm-search" id="bf" aria-label="Filtrer par statut"><option value="">Tous les statuts</option><option value="payée">À préparer (payée)</option><option>préparée</option><option>expédiée</option><option>retirée</option><option>annulée</option></select></div></div><div class="tbl" id="bo"></div></div>
+      </section>
+
+      <section class="bo-sec" data-sec="stock" hidden>
+        <header class="bo-h"><h1 class="h2">Stock</h1><p class="mute">Stock restant = stock de départ − articles vendus. Modifie le stock de départ d’une taille puis valide : la boutique se met à jour pour tous les visiteurs.</p></header>
+        <div class="card dp"><div class="tbl" id="bs"></div></div>
+      </section>
+
+      <section class="bo-sec" data-sec="experiences" hidden>
+        <header class="bo-h"><h1 class="h2">Expériences</h1><p class="mute">Réservations des ateliers, résultats de la battle de graff et modération du mur #sursis48.</p></header>
+        <div class="dgrid">
+          <div class="card dp"><h2 class="h3">Ateliers et visites</h2><div id="acts"></div></div>
+          <div class="card dp"><h2 class="h3">Battle de graff</h2><div id="votes"></div></div>
+        </div>
+        <div class="card dp"><h2 class="h3">Mur #sursis48 · modération</h2><p class="mute small">Un tag inapproprié ? Supprime-le, il disparaît du mur pour tout le monde.</p><div class="murA" id="murA"></div></div>
+      </section>
+
+      <section class="bo-sec" data-sec="messages" hidden>
+        <header class="bo-h"><h1 class="h2">Messages</h1><p class="mute">Le formulaire de contact du site. Réponds par email, puis marque le message comme traité.</p></header>
+        <div class="adm-tools"><select class="inp adm-search" id="mf" aria-label="Filtrer"><option value="todo">À traiter</option><option value="">Tous</option><option value="done">Traités</option></select></div>
+        <div class="msgs" id="msgs"></div>
+      </section>
+
+      <section class="bo-sec" data-sec="newsletter" hidden>
+        <header class="bo-h"><h1 class="h2">Newsletter</h1><p class="mute">Les personnes qui veulent recevoir l’adresse du bâtiment. Exporte la liste pour l’envoi.</p></header>
+        <div class="kpis" id="nk"></div>
+        <div class="card dp"><div class="dp-h"><h2 class="h3">Inscrits</h2><button class="btn ghost sm" type="button" data-csv="newsletter">Exporter (CSV)</button></div><div class="tbl" id="news"></div></div>
+      </section>
+
+      <section class="bo-sec" data-sec="comptes" hidden>
+        <header class="bo-h"><h1 class="h2">Comptes</h1><p class="mute">Les visiteurs qui ont créé un compte sur le site (Supabase Auth). Les mots de passe ne sont jamais visibles.</p></header>
+        <div class="card dp"><div class="tbl" id="accs"></div></div>
+      </section>
+
+      <section class="bo-sec" data-sec="donnees" hidden>
+        <header class="bo-h"><h1 class="h2">Données</h1><p class="mute">Exports pour Excel ou Google Sheets, état de la base, et données de démonstration pour présenter le back-office.</p></header>
+        <div class="dgrid">
+          <div class="card dp"><h2 class="h3">Exports CSV</h2><div class="row"><button class="btn ghost sm" type="button" data-csv="commandes">Billets</button><button class="btn ghost sm" type="button" data-csv="boutique">Boutique</button><button class="btn ghost sm" type="button" data-csv="newsletter">Newsletter</button><button class="btn ghost sm" type="button" data-csv="contacts">Messages</button></div></div>
+          <div class="card dp"><h2 class="h3">Données de démonstration</h2><p class="mute small">Ajoute des ventes, réservations, votes et messages fictifs marqués « démo » (aucun email n’est envoyé pour eux). Un clic les efface.</p><div class="row"><button class="btn sm" type="button" id="seed">Générer</button><button class="btn ghost sm" type="button" id="unseed">Effacer les données démo</button></div><p class="small mute" id="seedM" role="status"></p></div>
+        </div>
+        <div class="card dp"><h2 class="h3">Contenu de la base</h2><div class="tbl" id="dbs"></div></div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="odm" role="dialog" aria-modal="true" aria-labelledby="odmT">
+  <button class="x close" data-close aria-label="Fermer">✕</button>
+  <div class="mb" id="odmB"></div>
+</div>

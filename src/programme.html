@@ -1,0 +1,39 @@
+<section class="phero">
+  <div class="bg"><img src="img/p/dj-booth.webp" alt="" style="object-position:50% 35%"></div>
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Accueil</a> / Programme</p>
+    <h1 class="h1">Programme</h1>
+    <p class="lead">Huit artistes aux platines, quatre artistes aux murs, et 48 heures d’horaires. Ajoute ce que tu ne veux pas rater à ton programme.</p>
+    <nav class="subnav" aria-label="Sections du programme"><a href="#jouent">Ils jouent</a><a href="#peignent">Ils peignent</a><a href="#horaires">Horaires</a></nav>
+  </div>
+</section>
+
+<section class="sec" id="jouent">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">Musique · La Fosse</p><h2 class="h2">Ils jouent</h2></div><p class="mute small" id="nSon"></p></div>
+    <div class="agrid" id="gSon"></div>
+  </div>
+</section>
+
+<section class="sec alt" id="peignent">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">Art · Le Chantier et le Hall</p><h2 class="h2">Ils peignent</h2></div><a class="tlink" href="experiences.html#battle">Les 3 crews de la battle →</a></div>
+    <div class="agrid" id="gArt"></div>
+  </div>
+</section>
+
+<section class="sec" id="horaires">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">48 heures</p><h2 class="h2">Horaires</h2></div>
+      <div class="seg" id="days" role="tablist" aria-label="Jour"></div>
+    </div>
+    <div class="chips" id="flo" role="group" aria-label="Filtrer par étage"></div>
+    <ol class="tt" id="tt"></ol>
+  </div>
+</section>
+
+<div class="modal" id="am" role="dialog" aria-modal="true" aria-labelledby="amT">
+  <button class="x close" data-close aria-label="Fermer">✕</button>
+  <div class="am-g"><div class="ph"><img id="amI" alt=""></div>
+  <div class="mb"><p class="eyebrow" id="amK"></p><h3 id="amT"></h3><p class="mute" id="amG"></p><p id="amB"></p><p class="am-t" id="amW"></p><div class="row"><button class="btn" id="amAdd" type="button"></button><button class="tlink share" id="amSh" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Partager</button></div></div></div>
+</div>

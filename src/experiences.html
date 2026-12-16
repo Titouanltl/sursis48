@@ -1,0 +1,61 @@
+<section class="phero">
+  <div class="bg"><img src="img/p/visite-uv.webp" alt="" style="object-position:50% 40%"></div>
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Accueil</a> / Expériences</p>
+    <h1 class="h1">Expériences</h1>
+    <p class="lead">Ce qu’on ne vit qu’une fois, dans un bâtiment qui n’existera plus lundi.</p>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="xgrid">
+      <a class="xf card rise" href="#visites" style="--c:var(--vio)"><span class="ph"><img src="img/p/visite-uv.webp" alt="" loading="lazy"></span><span class="xf-b"><span class="tag">Chaque nuit</span><b>Visites UV</b><small>Le Chantier dans le noir, à la lampe frontale, guidé par une artiste.</small><span class="xf-go">Réserver <span class="ar">→</span></span></span></a>
+      <a class="xf card rise" data-d=".06" href="#ateliers" style="--c:var(--lime)"><span class="ph"><img src="img/p/atelier-pochoir.webp" alt="" loading="lazy"></span><span class="xf-b"><span class="tag lm">Places limitées</span><b>Ateliers</b><small>Pochoir sur t-shirt, body painting UV et flash tattoo.</small><span class="xf-go">Réserver <span class="ar">→</span></span></span></a>
+      <a class="xf card rise" data-d=".12" href="#battle" style="--c:var(--rose)"><span class="ph"><img src="img/p/battle.webp" alt="" loading="lazy"></span><span class="xf-b"><span class="tag rs">Samedi 16 h</span><b>Battle de graff</b><small>Trois crews, trois murs. Le public choisit celui qui reste.</small><span class="xf-go">Voter <span class="ar">→</span></span></span></a>
+      <a class="xf card rise" data-d=".18" href="#signatures" style="--c:var(--ink)"><span class="ph"><img src="img/p/mur-signatures.webp" alt="" loading="lazy"></span><span class="xf-b"><span class="tag">48 h</span><b>Mur des signatures</b><small>Laisse ta trace, elle tombera avec le bâtiment.</small><span class="xf-go">Créer mon tag <span class="ar">→</span></span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="ateliers">
+  <span id="visites" class="anchor"></span>
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">Réservation</p><h2 class="h2">Visites UV et ateliers</h2><p class="lead">30 minutes, en petit groupe. Choisis l’activité puis le créneau : il s’ajoute à ton programme.</p></div><span class="sync" id="sync">Connexion aux places en direct…</span></div>
+    <div class="book">
+      <div class="acts" id="acts" role="group" aria-label="Activité"></div>
+      <div class="book-r"><p class="actd" id="actd"></p><div id="slots"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="battle">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">Samedi · 16 h → 20 h</p><h2 class="h2">Battle de graff</h2><p class="lead">Trois crews peignent chacun un mur. Vote pour ton préféré : le mur gagnant est démoli en dernier.</p></div></div>
+    <div class="crews" id="crews"></div>
+    <p class="note" id="voteMsg">Un vote par personne, modifiable jusqu’à la fin de la battle.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="signatures">
+  <div class="wrap tagg">
+    <div>
+      <p class="eyebrow">Mur des signatures</p>
+      <h2 class="h2">Ton tag, avant la poussière</h2>
+      <p class="lead">Sur place, tu signes le mur au marqueur. Ici, crée ta version et partage-la.</p>
+      <div class="field"><label for="tagIn">Ton blaze</label><input class="inp" id="tagIn" maxlength="14" placeholder="sursis" autocomplete="off"></div>
+      <div class="field"><label>Couleur</label><div class="sws" id="sws"></div></div>
+      <div class="row"><button class="btn" id="tagPub" type="button">Publier sur le mur</button><button class="btn ghost" id="tagDl" type="button">Télécharger</button><button class="btn ghost" id="tagRe" type="button">Autre style</button><button class="tlink share" id="tagSh" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Partager</button></div>
+      <p class="note" id="tagMsg"></p>
+    </div>
+    <div class="tagframe"><canvas id="tagcv" width="1080" height="1350" aria-label="Aperçu de ton tag"></canvas></div>
+  </div>
+</section>
+
+<section class="sec" id="mur">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">Le mur #sursis48</p><h2 class="h2">Ils ont déjà laissé leur trace</h2><p class="lead">Chaque tag publié s’affiche ici en direct, pour tout le monde. Sur place, il finit au marqueur sur le vrai mur.</p></div><button class="btn ghost sm share" id="festSh" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Partager le festival</button></div>
+    <div class="mur" id="murG"></div>
+    <p class="note" id="murN">Les posts d’exemple sont fictifs. Les tags publiés sont visibles par tous les visiteurs du site.</p>
+  </div>
+</section>

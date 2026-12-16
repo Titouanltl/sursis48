@@ -1,0 +1,6 @@
+# Réglage de l'Edge Function « notifier » : elle est appelée par la base elle-même,
+# sans jeton. Elle relit toujours la ligne en base avant d'envoyer, donc l'appeler
+# à la main ne peut rien déclencher de faux. (Dans le tableau de bord : décocher
+# « Enforce JWT verification » sur la fonction.)
+[functions.notifier]
+verify_jwt = false

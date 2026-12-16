@@ -1,0 +1,61 @@
+<section class="phero sm">
+  <div class="bg"><img src="img/p/merch-collection.webp" alt="" style="object-position:50% 40%"></div>
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Accueil</a> / Boutique</p>
+    <h1 class="h1">La boutique</h1>
+    <p class="lead">Ce qui survit au bâtiment. Livré chez toi, ou à retirer gratuitement sur place pendant les 48 heures.</p>
+  </div>
+</section>
+
+<section class="sec tight" id="produits">
+  <div class="wrap">
+    <div class="shop-bar">
+      <div class="chips" id="cats" role="tablist" aria-label="Catégories"></div>
+      <span class="mute small" id="gCount"></span>
+      <label class="shop-sort"><span class="sr">Trier</span><select class="inp" id="sort"><option value="pop">Les plus vus</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></label>
+    </div>
+    <div class="shop-grid" id="grid"></div>
+    <ul class="trust shop-trust">
+      <li><span class="si">{{i:fleche}}</span><b>Livraison 5,90 €</b><small>Offerte dès 60 € d’achat</small></li>
+      <li><span class="si">{{i:lieu}}</span><b>Retrait sur place</b><small>Gratuit, au comptoir Reliques du Hall</small></li>
+      <li><span class="si">{{i:coeur}}</span><b>Retour 14 jours</b><small>Échange de taille gratuit</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec alt tight">
+  <div class="wrap faq-s">
+    <h2 class="h2">Questions sur la boutique</h2>
+    <div class="faq">
+      <details><summary>Comment marche le retrait sur place ?</summary><p>Montre le QR code de ta commande au comptoir Reliques, au rez-de-chaussée. Ta commande t’attend, déjà emballée, pendant les 48 heures.</p></details>
+      <details><summary>Je me suis trompé de taille.</summary><p>Échange gratuit pendant 14 jours, sur place ou par la poste. Le guide des tailles est dans chaque fiche produit.</p></details>
+      <details><summary>Quand sont envoyés le catalogue et les reliques ?</summary><p>Après la démolition, en septembre 2027 : il faut le temps de photographier les œuvres et de récolter les éclats de béton.</p></details>
+      <details><summary>Où est fabriqué le merch ?</summary><p>Les textiles sont en coton bio et imprimés à Nantes. Les tote bags sont peints à la main par les artistes du Chantier.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="modal pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmT">
+  <button class="x close" data-close aria-label="Fermer">✕</button>
+  <div class="mb pm-b">
+    <div class="pm-img"><img id="pmImg" src="" alt=""></div>
+    <div class="pm-i">
+      <p class="eyebrow" id="pmCat"></p>
+      <h3 class="h2" id="pmT"></h3>
+      <b class="price" id="pmP"></b>
+      <p class="mute" id="pmD"></p>
+      <ul class="pm-f" id="pmF"></ul>
+      <div id="pmV"></div>
+      <p class="small pm-st" id="pmSt"></p>
+      <div class="row"><div class="qty"><button type="button" id="pmM" aria-label="Retirer un">−</button><output id="pmQ">1</output><button type="button" id="pmPl" aria-label="Ajouter un">+</button></div><button class="btn" type="button" id="pmAdd">Ajouter au panier</button></div>
+      <details class="pm-g" id="pmG"><summary>Guide des tailles</summary><table><thead><tr><th>Taille</th><th>Largeur</th><th>Longueur</th></tr></thead><tbody><tr><td>XS</td><td>47 cm</td><td>67 cm</td></tr><tr><td>S</td><td>50 cm</td><td>70 cm</td></tr><tr><td>M</td><td>53 cm</td><td>72 cm</td></tr><tr><td>L</td><td>56 cm</td><td>74 cm</td></tr><tr><td>XL</td><td>59 cm</td><td>76 cm</td></tr><tr><td>XXL</td><td>62 cm</td><td>78 cm</td></tr></tbody></table></details>
+    </div>
+  </div>
+</div>
+
+<div class="addbar" id="addBar" role="status" aria-live="polite">
+  <img id="abImg" src="" alt="" width="54" height="54">
+  <div><b id="abT"></b><small class="mute" id="abN"></small></div>
+  <a class="btn sm" href="panier.html">Voir le panier <span class="ar">→</span></a>
+  <button type="button" class="x" id="abX" aria-label="Fermer">✕</button>
+</div>

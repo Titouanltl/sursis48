@@ -1,0 +1,49 @@
+<section class="sec co-page acc-page">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Accueil</a> / Mon compte</p>
+
+    <div class="acc-out card" id="accOutBox" hidden>
+      <p class="eyebrow">Mon compte</p>
+      <h1 class="h2">Tes billets, tes commandes, ton programme</h1>
+      <p class="lead">Connecte-toi pour suivre tes commandes, retrouver tes Laissez-Passer sur tous tes appareils et recevoir l’adresse du bâtiment en premier.</p>
+      <div class="row"><button type="button" class="btn" data-acc="in">Se connecter <span class="ar">→</span></button><button type="button" class="btn ghost" data-acc="new">Créer un compte</button></div>
+      <p class="note">Sans compte, tes billets et commandes restent visibles sur cet appareil, juste en dessous.</p>
+    </div>
+
+    <header class="acc-head" id="accHead" hidden>
+      <span class="av big on" id="ahAv"></span>
+      <div><p class="eyebrow">Mon compte</p><h1 class="h2" id="ahName"></h1><p class="mute" id="ahMail"></p></div>
+    </header>
+
+    <nav class="acc-tabs" aria-label="Sections du compte">
+      <a href="#commandes" data-t="commandes">Commandes <i id="nC">0</i></a>
+      <a href="#billets" data-t="billets">Billets <i id="nB">0</i></a>
+      <a href="#programme" data-t="programme">Programme <i id="nP">0</i></a>
+      <a href="#parametres" data-t="parametres" id="tParam">Paramètres</a>
+    </nav>
+
+    <section class="acc-sec" id="commandes" aria-labelledby="hC"><h2 class="h3" id="hC">Mes commandes boutique</h2><div class="orders" id="myOrders"></div></section>
+    <section class="acc-sec" id="billets" aria-labelledby="hB"><h2 class="h3" id="hB">Mes Laissez-Passer</h2><div class="orders" id="myTix"></div></section>
+    <section class="acc-sec" id="programme" aria-labelledby="hP"><h2 class="h3" id="hP">Mon programme et mes réservations</h2><div id="myPlan"></div></section>
+    <section class="acc-sec" id="parametres" aria-labelledby="hS"><h2 class="h3" id="hS">Paramètres</h2>
+      <div class="set-g">
+        <form class="card set" id="fName"><h3>Mon nom</h3><div class="field"><label for="stNom">Prénom et nom</label><input class="inp" id="stNom" maxlength="40" autocomplete="name"></div><button class="btn sm">Enregistrer</button></form>
+        <div class="card set"><h3>Alerte adresse</h3><p class="mute small">Reçois l’adresse du bâtiment par email dès qu’elle est annoncée.</p><label class="sw2"><input type="checkbox" id="stNews"><span></span>M’envoyer l’adresse</label></div>
+        <form class="card set" id="fPw" data-online><h3>Mot de passe</h3><div class="field"><label for="stPw">Nouveau mot de passe</label><input class="inp" id="stPw" type="password" minlength="8" autocomplete="new-password"></div><button class="btn sm">Changer</button></form>
+        <div class="card set danger"><h3>Mon compte</h3><p class="mute small">La suppression efface ton compte et ton profil. Tes commandes restent archivées sans ton nom pour la comptabilité.</p><div class="row"><button type="button" class="btn ghost sm" id="stOut">Se déconnecter</button><button type="button" class="acc-del" id="stDel">Supprimer mon compte</button></div></div>
+      </div>
+      <p class="acc-err" id="stErr" role="alert"></p>
+    </section>
+  </div>
+</section>
+
+<div class="modal" id="od" role="dialog" aria-modal="true" aria-labelledby="odT">
+  <button class="x close" data-close aria-label="Fermer">✕</button>
+  <div class="mb">
+    <h3 id="odT"></h3>
+    <p class="mute" id="odS"></p>
+    <div class="od-g"><canvas id="odQr" width="220" height="220" aria-label="QR code de la commande"></canvas><div id="odL"></div></div>
+    <div class="row"><button class="btn" type="button" id="odDl">Télécharger le reçu</button><button type="button" class="btn ghost" data-close>Fermer</button></div>
+    <p class="note" id="odM"></p>
+  </div>
+</div>

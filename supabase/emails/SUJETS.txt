@@ -1,0 +1,5 @@
+Sujets à coller dans Supabase > Authentication > Emails > Templates
+Confirm signup     : Active ton compte SURSIS // 48            -> confirmation-inscription.html
+Reset password     : Ton nouveau mot de passe SURSIS // 48     -> mot-de-passe-oublie.html
+Change email       : Confirme ta nouvelle adresse email        -> changement-email.html
+Magic link         : Ton lien de connexion SURSIS // 48        -> lien-de-connexion.html

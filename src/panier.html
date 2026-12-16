@@ -1,0 +1,97 @@
+<section class="sec co-page">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Accueil</a> / <a href="boutique.html">Boutique</a> / Panier</p>
+    <ol class="stepper" id="stepper" aria-label="Étapes de la commande">
+      <li data-s="panier"><span>1</span>Panier</li>
+      <li data-s="livraison"><span>2</span>Livraison</li>
+      <li data-s="paiement"><span>3</span>Paiement</li>
+      <li data-s="confirmation"><span>4</span>Confirmation</li>
+    </ol>
+
+    <div class="co-grid" id="coGrid">
+      <div class="co-main">
+        <!-- 1. panier -->
+        <section class="co-step" data-step="panier" aria-labelledby="h1p">
+          <div class="co-h"><h1 class="h2" id="h1p">Ton panier</h1><span class="mute" id="pCount"></span></div>
+          <div id="pLines" class="plines"></div>
+          <div class="co-empty card" id="pEmpty" hidden>
+            <p class="h3">Ton panier est vide.</p>
+            <p class="mute">Le merch du festival t’attend : textiles, affiches sérigraphiées et reliques du bâtiment.</p>
+            <a class="btn" href="boutique.html">Voir la boutique <span class="ar">→</span></a>
+          </div>
+          <div class="co-more" id="pMore"><h2 class="h3">Pour compléter</h2><div class="up-g" id="pUp"></div></div>
+        </section>
+
+        <!-- 2. livraison -->
+        <form class="co-step" data-step="livraison" id="fLiv" novalidate hidden aria-labelledby="h2l">
+          <div class="co-h"><h1 class="h2" id="h2l">Livraison</h1></div>
+          <div class="co-login card" id="coLogin"><span>Déjà un compte ? Connecte-toi pour retrouver tes infos et suivre ta commande.</span><button type="button" class="btn ghost sm" data-acc="in">Se connecter</button></div>
+          <fieldset class="co-fs"><legend class="h3">Tes coordonnées</legend>
+            <div class="f2">
+              <div class="field"><label for="sNom">Prénom et nom</label><input class="inp" id="sNom" required maxlength="60" autocomplete="name"></div>
+              <div class="field"><label for="sMail">Email</label><input class="inp" id="sMail" type="email" required autocomplete="email"><small class="mute">La confirmation de commande arrive à cette adresse.</small></div>
+              <div class="field"><label for="sTel">Téléphone <small class="mute">(facultatif)</small></label><input class="inp" id="sTel" type="tel" maxlength="20" autocomplete="tel"></div>
+            </div>
+          </fieldset>
+          <fieldset class="co-fs"><legend class="h3">Mode de livraison</legend>
+            <div class="ship" role="radiogroup" aria-label="Mode de livraison">
+              <label class="ship-o"><input type="radio" name="ship" value="pickup" checked><span><b>Retrait sur place · gratuit</b><small>Au comptoir Reliques du Hall, pendant les 48 heures. Ta commande t’attend emballée.</small></span></label>
+              <label class="ship-o"><input type="radio" name="ship" value="home"><span><b>Livraison à domicile · <span id="shipP">5,90 €</span></b><small>Colissimo, 3 à 5 jours ouvrés. Offerte dès 60 € d’achat.</small></span></label>
+            </div>
+            <div class="f2" id="addr" hidden>
+              <div class="field full"><label for="sAdr">Adresse</label><input class="inp" id="sAdr" maxlength="120" autocomplete="street-address"></div>
+              <div class="field"><label for="sCp">Code postal</label><input class="inp" id="sCp" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div>
+              <div class="field"><label for="sVille">Ville</label><input class="inp" id="sVille" maxlength="60" autocomplete="address-level2"></div>
+            </div>
+            <p class="note" id="pickNote" hidden>Le T-shirt tagué sur place se retire uniquement au festival, même avec une livraison à domicile.</p>
+          </fieldset>
+          <p class="acc-err" id="lErr" role="alert"></p>
+          <div class="co-nav"><a class="btn ghost" href="#panier">← Panier</a><button class="btn">Continuer vers le paiement <span class="ar">→</span></button></div>
+        </form>
+
+        <!-- 3. paiement -->
+        <form class="co-step" data-step="paiement" id="fPay" novalidate hidden aria-labelledby="h3p">
+          <div class="co-h"><h1 class="h2" id="h3p">Paiement</h1></div>
+          <div class="co-recap card" id="payRecap"></div>
+          <fieldset class="co-fs"><legend class="h3">Moyen de paiement</legend>
+            <div class="ship" role="radiogroup" aria-label="Moyen de paiement">
+              <label class="ship-o"><input type="radio" name="pay" value="carte" checked><span><b>Carte bancaire</b><small>Visa, Mastercard, CB</small></span></label>
+              <label class="ship-o"><input type="radio" name="pay" value="paypal"><span><b>PayPal</b><small>Paiement via ton compte PayPal</small></span></label>
+            </div>
+            <div class="pay-demo card"><b>Paiement de démonstration</b><p class="mute small">Projet étudiant : aucun numéro de carte n’est demandé et rien n’est débité. Le bouton simule un paiement accepté, enregistre la commande dans la base et t’envoie l’email de confirmation.</p></div>
+          </fieldset>
+          <label class="chk"><input type="checkbox" id="sCgv"><span></span>J’accepte les <a class="tlink" href="confidentialite.html#cgv">conditions de vente</a> et la <a class="tlink" href="confidentialite.html">politique de confidentialité</a></label>
+          <label class="chk"><input type="checkbox" id="sNews"><span></span>Recevoir l’adresse du bâtiment et les nouveautés par email</label>
+          <p class="acc-err" id="pErr" role="alert"></p>
+          <div class="co-nav"><a class="btn ghost" href="#livraison">← Livraison</a><button class="btn" id="sPay">Payer <span class="ar">→</span></button></div>
+        </form>
+
+        <!-- 4. confirmation -->
+        <section class="co-step" data-step="confirmation" hidden aria-labelledby="h4c">
+          <div class="done card">
+            <span class="done-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span>
+            <h1 class="h2" id="h4c">Merci, c’est commandé !</h1>
+            <p class="lead" id="dLead"></p>
+            <div class="od-g"><canvas id="odQr" width="220" height="220" aria-label="QR code de la commande"></canvas><div id="odL"></div></div>
+            <p class="mute small" id="dMail"></p>
+            <div class="row"><a class="btn" href="compte.html#commandes">Suivre ma commande <span class="ar">→</span></a><button class="btn ghost" type="button" id="odDl">Télécharger le reçu</button><a class="btn ghost" href="boutique.html">Continuer mes achats</a></div>
+            <p class="note" id="odM"></p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sum card" id="shopSum" aria-label="Récapitulatif">
+        <h2 class="h3">Récapitulatif</h2>
+        <div class="sum-l" id="sLines"></div>
+        <div class="promo"><label class="sr" for="sPromo">Code promo</label><input class="inp" id="sPromo" placeholder="Code promo" maxlength="20" autocomplete="off"><button class="btn ghost sm" type="button" id="sPromoB">Appliquer</button></div>
+        <p class="small" id="sPromoM" role="status"></p>
+        <div class="sum-r"><span>Sous-total</span><span id="sSub">0 €</span></div>
+        <div class="sum-r" id="sDiscR" hidden><span>Remise</span><span id="sDisc"></span></div>
+        <div class="sum-r"><span>Livraison</span><span id="sShip">Gratuite</span></div>
+        <div class="sum-t"><span>Total TTC</span><b id="sTot">0 €</b></div>
+        <a class="btn" id="sGo" href="#livraison">Valider mon panier <span class="ar">→</span></a>
+        <ul class="sum-trust"><li>Retour et échange 14 jours</li><li>Retrait gratuit au festival</li><li>Paiement de démonstration, aucun débit</li></ul>
+      </aside>
+    </div>
+  </div>
+</section>

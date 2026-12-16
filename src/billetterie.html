@@ -1,0 +1,74 @@
+<section class="phero sm">
+  <div class="bg"><img src="img/p/poste-controle.webp" alt="" style="object-position:50% 45%"></div>
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Accueil</a> / Billetterie</p>
+    <h1 class="h1">Billetterie</h1>
+    <p class="lead">Billets nominatifs avec un créneau d’arrivée : jamais plus de 650 personnes dans le bâtiment.</p>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap tix">
+    <div class="tix-main">
+      <div class="tier rise"><span class="tag lm">Tarif 2 en cours</span><div class="tier-bar"><i style="--w:100%"></i><i style="--w:64%"></i><i style="--w:0%"></i></div><div class="tier-l"><span>Tarif 1 · épuisé</span><span><b>Tarif 2</b> · 64 % vendus</span><span>Tarif 3 · +8 €</span></div></div>
+
+      <div class="step" id="pass">
+        <h2 class="step-h"><span>1</span>Choisis ton pass</h2>
+        <div class="passes" id="passes"></div>
+      </div>
+
+      <div class="step">
+        <h2 class="step-h"><span>2</span>Ton créneau d’arrivée</h2>
+        <p class="mute small step-p">Chaque créneau ouvre 500 places. Le compteur suit les commandes de tous les visiteurs.</p>
+        <div class="slotsT" id="slotsT" role="radiogroup" aria-label="Créneau d’arrivée"></div>
+      </div>
+
+      <div class="step">
+        <h2 class="step-h"><span>3</span>Ce qui survit au bâtiment</h2>
+        <div class="extras" id="exs"></div>
+      </div>
+
+      <ul class="trust">
+        <li><span class="si">{{i:billet}}</span><b>Billet nominatif</b><small>Ton nom est vérifié à l’entrée</small></li>
+        <li><span class="si">{{i:fleche}}</span><b>Revente officielle</b><small>Entre fans, au prix d’achat</small></li>
+        <li><span class="si">{{i:coeur}}</span><b>Remboursé si annulé</b><small>Automatiquement, sous 14 jours</small></li>
+      </ul>
+    </div>
+
+    <aside class="sum card" id="cart" aria-label="Ta commande">
+      <h2 class="h3">Ta commande</h2>
+      <div class="sum-l" id="sumL"><p class="mute small">Ajoute au moins un pass ou un extra.</p></div>
+      <div class="sum-t"><span>Total</span><b id="total">0 €</b></div>
+      <button class="btn" id="checkout" type="button" disabled>Commander <span class="ar">→</span></button>
+      <button class="sum-clear" id="clear" type="button">Vider</button>
+      <p class="note">Billetterie de démonstration : aucun paiement n’est demandé. Tarifs d’exemple.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="sec alt tight">
+  <div class="wrap faq-s">
+    <h2 class="h2">Questions sur les billets</h2>
+    <div class="faq">
+      <details><summary>Je peux revendre mon billet ?</summary><p>Oui, uniquement sur la bourse officielle, au prix d’achat. Le nouveau nom remplace le tien sur le Laissez-Passer.</p></details>
+      <details><summary>À quoi sert le créneau d’arrivée ?</summary><p>À étaler les entrées pour éviter la foule devant un bâtiment fragile. Après ton arrivée, tu sors et tu reviens quand tu veux.</p></details>
+      <details><summary>Le Pass Nuit donne accès à quoi ?</summary><p>À tous les étages de 22 h à 6 h, une nuit au choix. Les visites UV restent sur réservation.</p></details>
+      <details><summary>Il y a un âge minimum ?</summary><p>18 ans. Une pièce d’identité est demandée au Poste de Contrôle.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="co" role="dialog" aria-modal="true" aria-labelledby="coT">
+  <button class="x close" data-close aria-label="Fermer">✕</button>
+  <div class="mb">
+    <div id="coForm"><h3 id="coT">Finaliser</h3><p id="coSum" class="mute"></p>
+      <form id="cf">
+        <div class="field"><label for="cName">Nom sur le Laissez-Passer</label><input class="inp" id="cName" required maxlength="40" autocomplete="name"></div>
+        <div class="field"><label for="cMail">Email</label><input class="inp" id="cMail" type="email" required autocomplete="email"></div>
+        <div class="row" style="margin-top:18px"><button class="btn">Valider</button><button type="button" class="btn ghost" data-close>Annuler</button></div>
+        <p class="note">Ton Laissez-Passer s’affiche tout de suite et t’est aussi envoyé par email.</p>
+      </form>
+    </div>
+    <div id="coDone" hidden><h3>C’est validé</h3><p class="mute">Ton Laissez-Passer est prêt. Garde-le sur ton téléphone : il sera scanné au Poste de Contrôle.</p><canvas id="ticket" width="1200" height="560"></canvas><div class="row"><button class="btn" id="tDl" type="button">Télécharger</button><button type="button" class="btn ghost" data-close>Fermer</button></div><p class="note" id="tMsg"></p></div>
+  </div>
+</div>

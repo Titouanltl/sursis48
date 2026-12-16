@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boutique — SURSIS // 48</title>
+<meta name="description" content="Merch officiel : T-shirts, hoodies, affiches sérigraphiées, reliques du bâtiment. Livraison ou retrait sur place.">
+<meta name="theme-color" content="#0E0E0E">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SURSIS // 48">
+<meta property="og:title" content="Boutique — SURSIS // 48">
+<meta property="og:description" content="Merch officiel : T-shirts, hoodies, affiches sérigraphiées, reliques du bâtiment. Livraison ou retrait sur place.">
+<meta property="og:image" content="img/p/hero-batiment.webp">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-page="boutique">
+<div id="bar"></div>
+<header class="hd" id="hd"><div class="annc" id="annc"><div class="wrap"><span class="annc-t"><b class="annc-k">Billets</b>Tarif 2 en cours · 64 % des billets vendus</span><a href="billetterie.html">Prendre mon billet →</a><button type="button" class="annc-x" id="anncX" aria-label="Masquer l’annonce">✕</button></div></div><div class="wrap nav">
+<a class="brand" href="index.html" aria-label="SURSIS // 48, accueil"><img src="img/logo/logo-rose.webp" alt="SURSIS // 48" width="55" height="46"></a>
+<ul class="menu" id="menu"><li><a href="programme.html" data-p="programme"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg><span class="lbl" data-label="Programme">Programme</span></a></li><li><a href="batiment.html" data-p="batiment"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg><span class="lbl" data-label="Le bâtiment">Le bâtiment</span></a></li><li><a href="experiences.html" data-p="experiences"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 3 3 3-9 9-3-3z"/><path d="M9 12c-3 0-5 2-5 5 0 2-1 3-2 3 4 1 9 0 9-5"/></svg><span class="lbl" data-label="Expériences">Expériences</span></a></li><li><a href="billetterie.html" data-p="billetterie"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M10 7v2M10 11v2M10 15v2"/></svg><span class="lbl" data-label="Billetterie">Billetterie</span></a></li><li><a href="boutique.html" data-p="boutique"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 7l2 4 3-1v10h8V10l3 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg><span class="lbl" data-label="Boutique">Boutique</span></a></li><li><a href="infos.html" data-p="infos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="lbl" data-label="Infos">Infos</span></a></li></ul>
+<div class="acts"><button class="pill" id="openPlan" type="button"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="lg">Mon programme</span><span class="sm-only" aria-hidden="true">Prog.</span> <i id="planCount">0</i></button><button class="pill cart" id="openCart" type="button" aria-label="Mon panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i data-cartn>0</i></button><button class="pill acc" id="openAcc" type="button" aria-label="Mon compte"><span class="av" id="accAv" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg></span><span class="lg" id="accLbl">Connexion</span></button><a class="btn sm hide-m" href="billetterie.html">Billets <span class="ar">→</span></a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button></div>
+</div></header>
+<main id="main">
+<section class="phero sm">
+  <div class="bg"><img src="img/p/merch-collection.webp" alt="" style="object-position:50% 40%"></div>
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Accueil</a> / Boutique</p>
+    <h1 class="h1">La boutique</h1>
+    <p class="lead">Ce qui survit au bâtiment. Livré chez toi, ou à retirer gratuitement sur place pendant les 48 heures.</p>
+  </div>
+</section>
+
+<section class="sec tight" id="produits">
+  <div class="wrap">
+    <div class="shop-bar">
+      <div class="chips" id="cats" role="tablist" aria-label="Catégories"></div>
+      <span class="mute small" id="gCount"></span>
+      <label class="shop-sort"><span class="sr">Trier</span><select class="inp" id="sort"><option value="pop">Les plus vus</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></label>
+    </div>
+    <div class="shop-grid" id="grid"></div>
+    <ul class="trust shop-trust">
+      <li><span class="si"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><b>Livraison 5,90 €</b><small>Offerte dès 60 € d’achat</small></li>
+      <li><span class="si"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>Retrait sur place</b><small>Gratuit, au comptoir Reliques du Hall</small></li>
+      <li><span class="si"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><b>Retour 14 jours</b><small>Échange de taille gratuit</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec alt tight">
+  <div class="wrap faq-s">
+    <h2 class="h2">Questions sur la boutique</h2>
+    <div class="faq">
+      <details><summary>Comment marche le retrait sur place ?</summary><p>Montre le QR code de ta commande au comptoir Reliques, au rez-de-chaussée. Ta commande t’attend, déjà emballée, pendant les 48 heures.</p></details>
+      <details><summary>Je me suis trompé de taille.</summary><p>Échange gratuit pendant 14 jours, sur place ou par la poste. Le guide des tailles est dans chaque fiche produit.</p></details>
+      <details><summary>Quand sont envoyés le catalogue et les reliques ?</summary><p>Après la démolition, en septembre 2027 : il faut le temps de photographier les œuvres et de récolter les éclats de béton.</p></details>
+      <details><summary>Où est fabriqué le merch ?</summary><p>Les textiles sont en coton bio et imprimés à Nantes. Les tote bags sont peints à la main par les artistes du Chantier.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="modal pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmT">
+  <button class="x close" data-close aria-label="Fermer">✕</button>
+  <div class="mb pm-b">
+    <div class="pm-img"><img id="pmImg" src="" alt=""></div>
+    <div class="pm-i">
+      <p class="eyebrow" id="pmCat"></p>
+      <h3 class="h2" id="pmT"></h3>
+      <b class="price" id="pmP"></b>
+      <p class="mute" id="pmD"></p>
+      <ul class="pm-f" id="pmF"></ul>
+      <div id="pmV"></div>
+      <p class="small pm-st" id="pmSt"></p>
+      <div class="row"><div class="qty"><button type="button" id="pmM" aria-label="Retirer un">−</button><output id="pmQ">1</output><button type="button" id="pmPl" aria-label="Ajouter un">+</button></div><button class="btn" type="button" id="pmAdd">Ajouter au panier</button></div>
+      <details class="pm-g" id="pmG"><summary>Guide des tailles</summary><table><thead><tr><th>Taille</th><th>Largeur</th><th>Longueur</th></tr></thead><tbody><tr><td>XS</td><td>47 cm</td><td>67 cm</td></tr><tr><td>S</td><td>50 cm</td><td>70 cm</td></tr><tr><td>M</td><td>53 cm</td><td>72 cm</td></tr><tr><td>L</td><td>56 cm</td><td>74 cm</td></tr><tr><td>XL</td><td>59 cm</td><td>76 cm</td></tr><tr><td>XXL</td><td>62 cm</td><td>78 cm</td></tr></tbody></table></details>
+    </div>
+  </div>
+</div>
+
+<div class="addbar" id="addBar" role="status" aria-live="polite">
+  <img id="abImg" src="" alt="" width="54" height="54">
+  <div><b id="abT"></b><small class="mute" id="abN"></small></div>
+  <a class="btn sm" href="panier.html">Voir le panier <span class="ar">→</span></a>
+  <button type="button" class="x" id="abX" aria-label="Fermer">✕</button>
+</div>
+
+</main>
+<footer class="ft"><div class="glow"></div><div class="wrap">
+<div class="ft-top">
+<div><p class="eyebrow">Newsletter</p><p class="h3">Adresse à venir. Reçois-la en premier.</p>
+<form class="news"><label class="sr" for="nl">Email</label><input class="inp" id="nl" type="email" required placeholder="ton@email.fr"><button class="btn">OK</button></form>
+<p class="note">En t’inscrivant, tu acceptes notre <a class="tlink" href="confidentialite.html">politique de confidentialité</a>. Désinscription en un clic.</p></div>
+<div><h4>Le festival</h4><ul><li><a href="programme.html">Programme</a></li><li><a href="batiment.html">Le bâtiment</a></li><li><a href="experiences.html">Expériences</a></li><li><a href="billetterie.html">Billetterie</a></li><li><a href="boutique.html">Boutique</a></li></ul></div>
+<div><h4>Pratique</h4><ul><li><a href="infos.html#acces">Accès</a></li><li><a href="infos.html#horaires">Horaires</a></li><li><a href="infos.html#securite">Sécurité</a></li><li><a href="infos.html#faq">FAQ</a></li></ul></div>
+<div><h4>Suivre</h4><ul><li><a href="experiences.html#mur">Le mur #sursis48</a></li><li><a href="presse.html">Espace presse</a></li><li><a href="infos.html#contact">Nous contacter</a></li><li><a href="compte.html">Mon compte</a></li><li><a href="panier.html">Mon panier</a></li></ul></div>
+</div>
+<p class="giant" aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">U</span><span style="--i:2">R</span><span style="--i:3">S</span><span style="--i:4">I</span><span style="--i:5">S</span><span class="sp"> </span><span style="--i:7">/</span><span style="--i:8">/</span><span class="sp"> </span><span style="--i:10">4</span><span style="--i:11">8</span></p>
+<div class="contact"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>@sursis.48</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>contact@sursis48.fr</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Nantes · adresse à venir</span></div>
+<div class="ft-bot"><span>SURSIS // 48 — projet étudiant MyDigitalSchool Nantes, site fictif</span><nav class="legal" aria-label="Informations légales"><a href="confidentialite.html">Confidentialité</a><a href="confidentialite.html#accessibilite-numerique">Accessibilité</a><a href="admin.html">Espace organisateur</a><a href="confidentialite.html#mentions">Mentions légales</a><button type="button" data-cookies>Gérer mes cookies</button></nav></div>
+</div></footer>
+
+<div id="toast" role="status"></div>
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="plan" aria-label="Mon programme"><div class="dh"><h3>Mon programme</h3><button class="x" data-close aria-label="Fermer">✕</button></div><div class="db" id="planBody"></div></aside>
+<aside class="drawer" id="accd" aria-label="Mon compte"><div class="dh"><h3 id="accT">Mon compte</h3><button class="x" data-close aria-label="Fermer">✕</button></div><div class="db" id="accBody"></div></aside>
+<aside class="drawer" id="cartd" aria-label="Mon panier"><div class="dh"><h3>Mon panier</h3><button class="x" data-close aria-label="Fermer">✕</button></div><div class="db" id="cartBody"></div></aside>
+<aside class="drawer" id="tixd" aria-label="Mes billets et commandes"><div class="dh"><h3>Billets et commandes</h3><button class="x" data-close aria-label="Fermer">✕</button></div><div class="db" id="tixBody"></div></aside>
+<a class="fab" id="fab" href="billetterie.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M10 7v2M10 11v2M10 15v2"/></svg>Billets</a>
+<div class="ck" id="ck" role="dialog" aria-modal="false" aria-labelledby="ckT" hidden>
+<p class="ck-t" id="ckT">Cookies et vie privée</p>
+<p class="ck-d">On utilise seulement le stockage de ton navigateur pour faire marcher le site : ton programme, tes billets, ton compte. Pas de pub, pas de traceur sans ton accord.</p>
+<div class="ck-opts" id="ckOpts" hidden>
+<label class="chk"><input type="checkbox" checked disabled><span></span><b>Essentiels</b> · toujours actifs</label>
+<label class="chk"><input type="checkbox" id="ckStats"><span></span><b>Mesure d’audience</b> · anonyme</label>
+<label class="chk"><input type="checkbox" id="ckSocial"><span></span><b>Réseaux sociaux</b> · vidéos et posts intégrés</label>
+</div>
+<div class="ck-b"><button type="button" class="btn sm" id="ckAll">Tout accepter</button><button type="button" class="btn ghost sm" id="ckNo">Refuser</button><button type="button" class="ck-l" id="ckMore">Personnaliser</button></div>
+<a class="ck-l" href="confidentialite.html">Politique de confidentialité</a>
+</div>
+<div class="curtain" id="curtain" aria-hidden="true"><img src="img/logo/logo-lime.webp" alt=""></div>
+<script src="js/config.js"></script>
+<script src="js/backend.js"></script>
+<script src="js/data.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/site.js"></script>
+<script src="js/boutique.js"></script>
+</body>
+</html>

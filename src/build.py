@@ -1,5 +1,5 @@
 """Assemble les pages du site SURSIS // 48 (v4)."""
-import pathlib, re
+import pathlib, re, hashlib
 R = pathlib.Path(__file__).resolve().parent.parent
 SRC = R / 'src'
 ICONS = {
@@ -149,5 +149,6 @@ for p, (title, desc, extra) in PAGES.items():
     hdr = HEADER.replace('__LOGO__', logo)
     if p == '404': extra = extra + '\n<script>document.write(\'<base href="\' + (location.pathname.split("/")[1] === "sursis48" ? "/sursis48/" : "/") + \'">\')</script>'
     html = head(title, desc, extra) + f'\n<body data-page="{p}">\n' + hdr + '\n' + body + '\n' + FOOTER + '\n' + js + '\n</body>\n</html>\n'
+    html = re.sub(r'(href|src)="((?:css|js)/[\w.-]+\.(?:css|js))"', lambda m: f'{m.group(1)}="{m.group(2)}?v={hashlib.md5((R / m.group(2)).read_bytes()).hexdigest()[:8]}"' if (R / m.group(2)).exists() else m.group(0), html)
     (R / f'{p}.html').write_text(html)
     print(p, len(html))

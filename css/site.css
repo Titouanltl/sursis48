@@ -203,9 +203,10 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;margin
 .pw-m[data-s="2"] i:nth-child(-n+2){background:var(--rose)}
 .pw-m[data-s="3"] i:nth-child(-n+3){background:var(--vio)}
 .pw-m[data-s="4"] i{background:var(--lime)}
-.chk,.sw2{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;margin:6px 0}
+.sw2{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;margin:6px 0}
+.chk{display:block;position:relative;padding-left:30px;min-height:20px;line-height:20px;cursor:pointer;font-size:14px;margin:6px 0}
 .chk input,.sw2 input{position:absolute;opacity:0;pointer-events:none}
-.chk span{width:20px;height:20px;border-radius:6px;border:1px solid var(--line2);display:grid;place-items:center;transition:all .2s;flex:none}
+.chk span{position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;border:1px solid var(--line2);display:grid;place-items:center;transition:all .2s;flex:none}
 .chk input:checked+span{background:var(--vio3);border-color:var(--vio3)}
 .chk input:checked+span::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
 .chk input:focus-visible+span,.sw2 input:focus-visible+span{outline:2px solid var(--vio2);outline-offset:2px}
@@ -238,7 +239,8 @@ body{--acc:#A47BFF;--acc-rgb:139,83,254;--on:#0E0E0E}
 [data-page=programme],[data-page=billetterie]{--acc:#39FF14;--acc-rgb:57,255,20}
 [data-page=experiences],[data-page=boutique],[data-page=panier]{--acc:#FF3D94;--acc-rgb:249,26,127}
 [data-page=infos],[data-page=confidentialite]{--acc:#F2F0EB;--acc-rgb:242,240,235}
-:root{--bg2:#151319;--bg3:#1E1B24;--line:rgba(242,240,235,.11);--line2:rgba(var(--acc-rgb),.5);--r:14px}
+:root{--bg2:#151319;--bg3:#1E1B24;--line:rgba(242,240,235,.11);--acc-rgb:139,83,254;--line2:rgba(139,83,254,.5);--r:14px}
+body,body[data-page]{--line2:rgba(var(--acc-rgb),.5)}
 ::selection{background:var(--acc);color:var(--on)}
 :focus-visible{outline:2px solid var(--acc)}
 .alt{background:var(--bg2)}

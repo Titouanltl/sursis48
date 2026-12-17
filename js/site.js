@@ -38,11 +38,11 @@
     addResa(r) { resas.push(r); store.set('resa', resas); P.emit(); },
     rmResa(id) { resas = resas.filter(r => r.id !== id); store.set('resa', resas); P.emit(); getDb().then(db => { if (db) db.doc('resa/' + id).delete().catch(() => { }); }); },
     items() {
-      const a = D.ARTISTS.filter(x => plan.has(x.id)).map(x => ({ k: x.id, t: x.n, s: D.FL[x.f].n + ' · ' + x.g, a: x.a, b: x.b, rm: 'a:' + x.id }));
+      const a = D.ARTISTS.filter(x => plan.has(x.id)).map(x => ({ k: x.id, t: x.n, s: D.FL[x.f].n + ' · ' + (x.t === 'art' ? x.tf : x.g), a: x.a, b: x.b, cont: x.cont, rm: 'a:' + x.id }));
       const r = resas.map(x => { const ac = D.ACTS.find(y => y.id === x.act); return ac && { k: 'r' + x.id, t: ac.n, s: ac.f + ' · réservé', a: x.h, b: x.h + .5, res: 1, rm: 'r:' + x.id }; }).filter(Boolean);
       return [...a, ...r].sort((x, y) => x.a - y.a);
     },
-    clash(it, items) { return items.some(y => y !== it && y.a < it.b && it.a < y.b); },
+    clash(it, items) { return !it.cont && items.some(y => y !== it && !y.cont && y.a < it.b && it.a < y.b); },
     on(f) { listeners.push(f); },
     emit() { listeners.forEach(f => safe(f)); renderPlan(); }
   };

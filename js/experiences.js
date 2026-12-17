@@ -47,7 +47,7 @@
     safe(() => {
       const box = $('crews'); let me = store.get('vote', null), voter = store.get('voter', null), tally = {}, live = false;
       if (!voter) { voter = uid() + uid(); store.set('voter', voter); }
-      box.innerHTML = D.CREWS.map((c, i) => `<div class="crew card" style="--c:${c.c}" data-crew="${c.id}"><div class="ph"><img src="${c.img}" alt="Mur peint par ${esc(c.n)}" loading="lazy"></div><div class="m"><h3 class="h3">${esc(c.n)}</h3><p class="mute">${esc(c.d)}</p><div class="pc"><span id="vn_${c.id}">0 vote</span><b id="vp_${c.id}">0 %</b></div><div class="bar3"><i id="vb_${c.id}"></i></div><button class="btn ghost" data-vote="${c.id}"><span>Voter</span></button></div></div>`).join('');
+      box.innerHTML = D.CREWS.map((c, i) => `<div class="crew card" style="--c:${c.c}" data-crew="${c.id}"><div class="ph"><img src="${c.img}" alt="Visuel ${esc(c.n)}" loading="lazy"></div><div class="m"><h3 class="h3">${esc(c.n)}</h3><p class="mute">${esc(c.d)}</p><div class="pc"><span id="vn_${c.id}">0 vote</span><b id="vp_${c.id}">0 %</b></div><div class="bar3"><i id="vb_${c.id}"></i></div><button class="btn ghost" data-vote="${c.id}"><span>Voter</span></button></div></div>`).join('');
       const draw = () => {
         const tot = Object.values(tally).reduce((a, b) => a + b, 0);
         D.CREWS.forEach(c => { const n = tally[c.id] || 0, p = tot ? Math.round(n / tot * 100) : 0; $('vn_' + c.id).textContent = n + ' vote' + (n > 1 ? 's' : ''); $('vp_' + c.id).textContent = p + ' %'; $('vb_' + c.id).style.width = p + '%'; const el = box.querySelector(`[data-crew="${c.id}"]`); el.classList.toggle('voted', me === c.id); el.querySelector('.btn span').textContent = me === c.id ? 'Ton vote ✓' : 'Voter'; });

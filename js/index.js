@@ -40,7 +40,7 @@
     safe(() => {
       const box = $('heads'); if (!box) return;
       const list = D.ARTISTS.filter(a => a.head);
-      box.innerHTML = list.map((a, i) => `<a class="acard card hov rise" style="--c:${a.c}" data-d="${(i % 4) * .06}" href="programme.html#${a.id}"><span class="ph"><img src="${a.img}" alt="" loading="lazy"></span><span class="ab"><span class="tag ${a.t === 'art' ? '' : 'lm'}">${a.t === 'art' ? 'Peint' : 'Joue'}</span><b>${esc(a.n)}</b><small>${esc(a.g)} · ${D.ds(a.a)} ${D.hm(a.a)}</small></span></a>`).join('');
+      box.innerHTML = list.map((a, i) => `<a class="acard poster card hov rise" style="--c:${a.c}" data-d="${(i % 4) * .06}" href="programme.html#${a.id}"><span class="ph"><img src="${a.img}" alt="Visuel ${esc(a.n)}" loading="lazy" width="720" height="900"></span><span class="ab"><span class="tag ${a.t === 'art' ? '' : 'lm'}">${a.t === 'art' ? 'Peint' : 'Joue'}</span><b>${esc(a.n)}</b><small>${esc(a.q)}</small></span></a>`).join('');
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
       q('.rise', box).forEach(el => { el.style.transitionDelay = el.dataset.d + 's'; io.observe(el); });
     });

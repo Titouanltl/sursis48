@@ -129,6 +129,9 @@ PAGES = {
  'panier': ('Mon panier — SURSIS // 48', 'Ton panier, la livraison et le paiement de ta commande SURSIS // 48.', '\n<meta name="robots" content="noindex">'),
  'compte': ('Mon compte — SURSIS // 48', 'Tes commandes, tes billets, ton programme et tes paramètres.', '\n<meta name="robots" content="noindex">'),
  '404': ('Page démolie — SURSIS // 48', 'Cette page n’existe plus.', '\n<meta name="robots" content="noindex">'),
+ 'billet': ('Mon Laissez-Passer — SURSIS // 48', 'Ton billet SURSIS // 48 : QR code, créneau d’arrivée, téléchargement et agenda.', '\n<meta name="robots" content="noindex">'),
+ 'commande': ('Suivi de commande — SURSIS // 48', 'Le suivi de ta commande de la boutique SURSIS // 48.', '\n<meta name="robots" content="noindex">'),
+ 'desinscription': ('Désinscription — SURSIS // 48', 'Se désinscrire des emails SURSIS // 48.', '\n<meta name="robots" content="noindex">'),
  'infos': ('Infos pratiques — SURSIS // 48', 'Accès, horaires, sécurité, accessibilité, bar, food et FAQ.', ''),
 }
 import json
@@ -145,7 +148,7 @@ for p, (title, desc, extra) in PAGES.items():
     if p == 'index': extra_ld = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Festival","name":"SURSIS // 48","description":"48 heures de techno et de street art dans un immeuble condamné, avant sa démolition.","startDate":"2027-06-18T18:00:00+02:00","endDate":"2027-06-20T18:00:00+02:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Adresse à venir","address":{"@type":"PostalAddress","addressLocality":"Nantes","addressCountry":"FR"}},"image":["img/p/hero-batiment.webp"],"offers":[{"@type":"Offer","name":"Laissez-Passer 48 h","price":"59","priceCurrency":"EUR","url":"billetterie.html"},{"@type":"Offer","name":"Pass 24 h","price":"35","priceCurrency":"EUR"},{"@type":"Offer","name":"Pass Nuit","price":"25","priceCurrency":"EUR"}],"typicalAgeRange":"18-"}</script>'''
     else: extra_ld = ''
     js = extra_ld + js
-    logo = {'presse': 'violet', 'admin': 'blanc', 'index': 'violet', 'programme': 'lime', 'batiment': 'violet', 'experiences': 'rose', 'billetterie': 'lime', 'infos': 'blanc', 'confidentialite': 'blanc', 'boutique': 'rose', 'panier': 'rose', 'compte': 'violet', '404': 'violet'}[p]
+    logo = {'presse': 'violet', 'admin': 'blanc', 'index': 'violet', 'programme': 'lime', 'batiment': 'violet', 'experiences': 'rose', 'billetterie': 'lime', 'infos': 'blanc', 'confidentialite': 'blanc', 'boutique': 'rose', 'panier': 'rose', 'compte': 'violet', '404': 'violet', 'billet': 'violet', 'commande': 'rose', 'desinscription': 'blanc'}[p]
     hdr = HEADER.replace('__LOGO__', logo)
     if p == '404': extra = extra + '\n<script>document.write(\'<base href="\' + (location.pathname.split("/")[1] === "sursis48" ? "/sursis48/" : "/") + \'">\')</script>'
     html = head(title, desc, extra) + f'\n<body data-page="{p}">\n' + hdr + '\n' + body + '\n' + FOOTER + '\n' + js + '\n</body>\n</html>\n'

@@ -72,7 +72,7 @@
         const l = document.createElement('div'); const s1 = document.createElement('b'); s1.textContent = o.id + ' · ' + o.total.toFixed(2).replace('.', ',') + ' €';
         const s2 = document.createElement('small'); s2.textContent = o.items.map(i => i.q + '× ' + i.n + (i.v ? ' (' + i.v + ')' : '')).join(', ');
         l.append(s1, document.createElement('br'), s2);
-        const bt = document.createElement('a'); bt.className = 'pill'; bt.textContent = 'Voir'; bt.href = 'boutique.html#o=' + encodeURIComponent(o.id);
+        const bt = document.createElement('a'); bt.className = 'pill'; bt.textContent = 'Voir'; bt.href = link('commande.html', o.id, o.jeton);
         d.append(l, bt); b.append(d);
       });
       if (tk.length) { const h2 = document.createElement('p'); h2.className = 'dayh'; h2.textContent = 'Laissez-Passer'; b.append(h2); }
@@ -83,13 +83,13 @@
       const l = document.createElement('div'); const s1 = document.createElement('b'); s1.textContent = t.id;
       const s2 = document.createElement('small'); s2.textContent = t.name + ' · ' + t.items.map(i => i.q + '× ' + i.n).join(', ');
       l.append(s1, document.createElement('br'), s2);
-      const bt = document.createElement('a'); bt.className = 'pill'; bt.textContent = 'Afficher'; bt.href = 'billetterie.html#t=' + encodeURIComponent(t.id);
+      const bt = document.createElement('a'); bt.className = 'pill'; bt.textContent = 'Afficher'; bt.href = link('billet.html', t.id, t.k);
       d.append(l, bt); b.append(d);
     });
   }
 
   /* ----- panier boutique (partagé entre pages) ----- */
-  const eur = n => { n = Math.round((+n || 0) * 100) / 100; return n.toLocaleString('fr-FR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €'; };
+  const eur = n => { n = Math.round((+n || 0) * 100) / 100; return n.toLocaleString('fr-FR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + '\u00a0€'; };
   const CART = {
     all: () => store.get('cart', []).filter(l => D.SHOP && D.SHOP.some(p => p.id === l.sku)),
     save(a) { store.set('cart', a); renderCart(); listenersC.forEach(f => safe(f)); },
@@ -132,6 +132,77 @@
     const c = cv.getContext('2d'); c.fillStyle = bg; c.fillRect(0, 0, cv.width, cv.height);
     try { const qr = qrcode(0, 'M'); qr.addData(text); qr.make(); const n = qr.getModuleCount(), s = Math.floor(size / n), o = (cv.width - n * s) / 2; c.fillStyle = fg; for (let r = 0; r < n; r++)for (let k = 0; k < n; k++)if (qr.isDark(r, k)) c.fillRect(o + k * s, o + r * s, s, s); } catch (e) { }
   }
+
+  /* ----- billets et commandes : lien personnel, dessin du billet, agenda ----- */
+  const newKey = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = crypto.getRandomValues(new Uint8Array(1))[0] & 15; return (c === 'x' ? r : (r & 3) | 8).toString(16); }));
+  const link = (page, id, k) => page + '?id=' + encodeURIComponent(id) + (k ? '&k=' + encodeURIComponent(k) : '');
+  const slotTxt = t => t && t.slot !== '' && t.slot != null ? D.dl(+t.slot) + ' ' + D.hm(+t.slot) : '';
+  function drawTicket(cv, t) {
+    const c = cv.getContext('2d'), W = cv.width = 1200, H = cv.height = 560;
+    return new Promise(res => {
+      const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#1d1033'); g.addColorStop(1, '#0E0E0E');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      const rg = c.createRadialGradient(240, 170, 10, 240, 170, 420); rg.addColorStop(0, 'rgba(139,83,254,.45)'); rg.addColorStop(1, 'rgba(139,83,254,0)'); c.fillStyle = rg; c.fillRect(0, 0, W, H);
+      c.strokeStyle = 'rgba(139,83,254,.6)'; c.lineWidth = 2; c.strokeRect(14, 14, W - 28, H - 28);
+      c.setLineDash([10, 10]); c.strokeStyle = 'rgba(242,240,235,.25)'; c.beginPath(); c.moveTo(820, 50); c.lineTo(820, H - 50); c.stroke(); c.setLineDash([]);
+      const lg = new Image(); lg.src = 'img/logo/logo-lime.webp';
+      const fin = () => {
+        try { c.drawImage(lg, 50, 60, 170, 170 * lg.naturalHeight / Math.max(1, lg.naturalWidth)); } catch (_) { }
+        c.fillStyle = '#A47BFF'; c.font = '600 22px Ins, sans-serif'; c.fillText('LAISSEZ-PASSER', 260, 96);
+        c.fillStyle = '#F2F0EB'; c.font = '700 44px Unb, sans-serif'; c.fillText(String(t.name || '').slice(0, 22), 260, 150);
+        c.fillStyle = '#A9A4B5'; c.font = '500 23px Ins, sans-serif'; const full = (t.items || []).map(i => i.q + '× ' + i.n).join(' · '); let it = full; while (c.measureText(it).width > 520 && it.length > 4) it = it.slice(0, -2); if (it !== full) it = it.trim() + '…'; c.fillText(it, 260, 196);
+        if (slotTxt(t)) { c.fillStyle = '#39FF14'; c.font = '600 26px Ins, sans-serif'; c.fillText('Arrivée · ' + slotTxt(t), 260, 244); }
+        c.fillStyle = '#A9A4B5'; c.font = '500 22px Ins, sans-serif'; c.fillText('SURSIS // 48 · ' + D.DATES + ' · Nantes', 50, H - 96); c.fillText('N° ' + t.id + ' · ' + t.total + ' € · démonstration', 50, H - 60);
+        const q2 = document.createElement('canvas'); q2.width = q2.height = 300; drawQR(q2, 'SURSIS48//' + t.id + '//' + t.name, 270, '#0E0E0E', '#F2F0EB'); c.drawImage(q2, 1010 - 150, H / 2 - 150);
+        res(cv);
+      };
+      const go = () => lg.complete && lg.naturalWidth ? fin() : (lg.onload = fin, lg.onerror = fin);
+      (document.fonts ? document.fonts.load('700 44px Unb').then(go, go) : go());
+    });
+  }
+  /* fichier agenda (.ics) : l'arrivée dans le créneau, sinon l'ouverture */
+  function ics(t) {
+    const h = slotTxt(t) ? +t.slot : 0, a = D.at(h), b = new Date(D.START + 48 * 36e5);
+    const f = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SURSIS48//FR', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', 'UID:' + t.id + '@sursis48', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(a), 'DTEND:' + f(b),
+      'SUMMARY:SURSIS // 48 · Laissez-Passer ' + t.id, 'LOCATION:Nantes (adresse envoyée par email avant l’ouverture)',
+      'DESCRIPTION:Arrivée ' + (slotTxt(t) || 'à l’ouverture') + '. Pense à ton billet et à ta pièce d’identité.', 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:SURSIS // 48 demain', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
+    return new Blob([L.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+  }
+  /* carte « wallet » du Laissez-Passer (page billet + Mon compte) */
+  const passItems = t => (t.items || []).map(i => i.q + ' × ' + i.n).join(' · ');
+  function passCard(t, o = {}) {
+    return `<article class="wpass${o.big ? ' big' : ''}" data-pass="${esc(t.id)}">
+      <div class="wp-h"><img src="img/logo/logo-lime.webp" alt="" class="wp-logo"><span class="wp-ev"><b>SURSIS // 48</b><small>${esc(D.DATES)} · Nantes</small></span><span class="wp-ok">Valide</span></div>
+      <div class="wp-b">
+        <div class="wp-main"><small>Laissez-Passer</small><b class="wp-name">${esc(t.name || '')}</b>
+          <dl class="wp-meta"><div><dt>Pass</dt><dd>${esc(passItems(t))}</dd></div><div><dt>Arrivée</dt><dd class="lm">${esc(slotTxt(t) || 'À l’ouverture')}</dd></div><div><dt>N°</dt><dd>${esc(t.id)}</dd></div></dl></div>
+        <button type="button" class="wp-qr" data-qrfull="${esc(t.id)}" aria-label="Agrandir le QR code pour le scan"><canvas width="180" height="180"></canvas><span>Agrandir</span></button>
+      </div>
+      <div class="wp-cut" aria-hidden="true"></div>
+      <div class="wp-f">Scanné au Poste de Contrôle avec ta pièce d’identité</div>
+    </article>`;
+  }
+  function passFx(root, list) {
+    q('.wpass', root).forEach(el => {
+      const t = list.find(x => x.id === el.dataset.pass); if (t) drawQR(el.querySelector('canvas'), 'SURSIS48//' + t.id + '//' + t.name, 170, '#0E0E0E', '#FFFFFF');
+      if (!fine || reduce || el.dataset.fx) return; el.dataset.fx = 1;
+      el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; el.style.setProperty('--px', (x * 100).toFixed(1) + '%'); el.style.setProperty('--py', (y * 100).toFixed(1) + '%'); el.style.transform = `perspective(900px) rotateX(${((.5 - y) * 7).toFixed(2)}deg) rotateY(${((x - .5) * 9).toFixed(2)}deg)`; });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
+  /* QR en plein écran, fond blanc, pour le scan à l'entrée */
+  function qrFull(t) {
+    let o = $('qrFull');
+    if (!o) { o = document.createElement('div'); o.id = 'qrFull'; o.className = 'qrfull'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'QR code du Laissez-Passer');
+      o.innerHTML = '<button type="button" class="qrf-x" aria-label="Fermer">✕</button><div class="qrf-b"><p class="qrf-k">Laissez-Passer · SURSIS // 48</p><canvas width="560" height="560"></canvas><b class="qrf-n"></b><span class="qrf-i"></span><p class="qrf-tip">Monte la luminosité de ton écran et présente ce code au Poste de Contrôle.</p></div>';
+      document.body.append(o); o.addEventListener('click', e => { if (e.target === o || e.target.closest('.qrf-x')) o.classList.remove('on'); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') o.classList.remove('on'); }); }
+    drawQR(o.querySelector('canvas'), 'SURSIS48//' + t.id + '//' + t.name, 540, '#000000', '#FFFFFF');
+    o.querySelector('.qrf-n').textContent = t.name; o.querySelector('.qrf-i').textContent = 'N° ' + t.id + (slotTxt(t) ? ' · arrivée ' + slotTxt(t) : '');
+    o.classList.add('on'); setTimeout(() => o.querySelector('.qrf-x').focus(), 50);
+  }
+  async function rpc(name, args) { if (!AUTH) return null; try { return await AUTH.rpc(name, args); } catch (e) { console.warn(e); return null; } }
 
   /* ----- compte (démo : enregistré sur l'appareil, mot de passe haché) ----- */
   const AUTH = window.S48AUTH || null;
@@ -210,7 +281,7 @@
     try { await navigator.clipboard.writeText(u); toast('Lien copié, colle-le où tu veux.'); } catch (_) { toast('Copie impossible ici : ' + u); }
   }
 
-  window.SITE = { $, q, esc, reduce, fine, clamp, store, getDb, getDl, uid, toast, safe, saveBlob, openEl, closeAll, P, T, renderTix, drawQR, ACC, openAcc, share, CART, renderCart, eur, STOCK };
+  window.SITE = { $, q, esc, reduce, fine, clamp, store, getDb, getDl, uid, toast, safe, saveBlob, openEl, closeAll, P, T, renderTix, drawQR, ACC, openAcc, share, CART, renderCart, eur, STOCK, newKey, link, slotTxt, drawTicket, ics, rpc, passCard, passFx, qrFull, initials: n => String(n || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() };
 
   /* =================== initialisation =================== */
   document.addEventListener('DOMContentLoaded', () => {
@@ -241,7 +312,8 @@
       const onS = () => { if (document.documentElement.classList.contains('p3-lock')) return; const s = scrollY, h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? s / h : 0})`; hd.classList.toggle('solid', s > 20); hd.classList.toggle('hide', s > 400 && s > last && !$('menu').classList.contains('open')); last = s; };
       addEventListener('scroll', onS, { passive: true }); onS();
       const bg = $('burger'), m = $('menu');
-      bg.addEventListener('click', () => { const o = m.classList.toggle('open'); bg.setAttribute('aria-expanded', o); });
+      bg.addEventListener('click', () => { const o = m.classList.toggle('open'); bg.setAttribute('aria-expanded', o); document.documentElement.classList.toggle('menu-lock', o); });
+      m.addEventListener('click', e => { if (e.target.closest('a')) { m.classList.remove('open'); bg.setAttribute('aria-expanded', false); document.documentElement.classList.remove('menu-lock'); } });
     });
 
     /* lueur qui suit le pointeur sur les boutons */
@@ -267,7 +339,7 @@
     safe(() => {
       $('veil').addEventListener('click', closeAll);
       document.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeAll(); });
-      addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+      addEventListener('keydown', e => { if (e.key !== 'Escape') return; closeAll(); const m = $('menu'); if (m && m.classList.contains('open')) { m.classList.remove('open'); const b = document.querySelector('.burger'); b && b.setAttribute('aria-expanded', false); document.documentElement.classList.remove('menu-lock'); } });
       $('openPlan').addEventListener('click', () => { renderPlan(); openEl($('plan')); });
       const ot = $('openTix'); ot && ot.addEventListener('click', () => { renderTix(); openEl($('tixd')); });
       const oc = $('openCart'); oc && oc.addEventListener('click', () => { renderCart(); openEl($('cartd')); });
@@ -287,7 +359,7 @@
           if (!r) return;
           if (r.error) { accTab = 'in'; openAcc(); toast(r.error); return; }
           if (r.type === 'recovery') { accTab = 'reset'; openAcc(); toast('Choisis ton nouveau mot de passe.'); return; }
-          accTab = 'new'; syncAccBtn(); openAcc(); const u = ACC.user(); toast(r.type === 'signup' ? `Email confirmé : bienvenue ${u ? u.name.split(' ')[0] : ''} !` : 'Tu es connecté·e.');
+          accTab = 'new'; syncAccBtn(); if (document.body.dataset.page !== 'compte') openAcc(); const u = ACC.user(); toast(r.type === 'signup' ? `Email confirmé : bienvenue ${u ? u.name.split(' ')[0] : ''} !` : 'Tu es connecté·e.');
         }).catch(() => { });
       }
       $('openAcc').addEventListener('click', () => openAcc());

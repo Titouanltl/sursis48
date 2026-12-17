@@ -1,0 +1,44 @@
+<section class="sec co-page od-page">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Accueil</a> / <a href="compte.html#commandes">Mon compte</a> / Suivi de commande</p>
+
+    <div id="odLoad" class="tk-load" aria-live="polite"><span class="spin" aria-hidden="true"></span> On retrouve ta commande…</div>
+
+    <div id="odNone" class="card tk-none" hidden>
+      <p class="eyebrow">Suivi de commande</p>
+      <h1 class="h2">Commande introuvable</h1>
+      <p class="lead">Ce lien est incomplet ou n’est plus valable. Ouvre le bouton « Suivre ma commande » de ton email de confirmation, ou retrouve tes commandes dans ton compte.</p>
+      <div class="row"><a class="btn" href="compte.html#commandes">Mes commandes <span class="ar">→</span></a><a class="btn ghost" href="infos.html#contact">Contacter l’équipe</a></div>
+    </div>
+
+    <div id="odOk" hidden>
+      <header class="od-head">
+        <div><p class="eyebrow" id="odEy">Suivi de commande</p><h1 class="h2" id="odTitle"></h1><p class="mute" id="odSub"></p></div>
+        <span class="badge big" id="odBadge"></span>
+      </header>
+
+      <div class="card od-track">
+        <ol class="otl" id="odSteps"></ol>
+        <p class="otl-msg" id="odMsg"></p>
+      </div>
+
+      <div class="od-grid">
+        <div class="card od-box">
+          <h2 class="h3">Articles</h2>
+          <div class="od-items" id="odItems"></div>
+          <div id="odTot"></div>
+        </div>
+        <aside class="od-side">
+          <div class="card od-box" id="odShip"></div>
+          <div class="card od-box od-qr" id="odQrBox" hidden><canvas id="odQr2" width="200" height="200" aria-label="QR code de retrait"></canvas><div><b>QR de retrait</b><p class="mute small">Montre ce code au comptoir Reliques du Hall : ta commande t’attend emballée.</p></div></div>
+          <div class="card od-box od-acts">
+            <button type="button" class="btn sm" id="odPrint">Reçu PDF / imprimer</button>
+            <button type="button" class="btn ghost sm" id="odCancel" hidden>Annuler ma commande</button>
+            <a class="btn ghost sm" href="infos.html#contact">Une question ?</a>
+            <p class="acc-err" id="odErr" role="alert"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>

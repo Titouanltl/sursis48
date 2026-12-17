@@ -1,0 +1,42 @@
+<section class="sec co-page tk-page">
+  <div class="wrap tk-wrap">
+    <p class="crumb"><a href="index.html">Accueil</a> / <a href="compte.html#billets">Mon compte</a> / Laissez-Passer</p>
+
+    <div id="tkLoad" class="tk-load" aria-live="polite"><span class="spin" aria-hidden="true"></span> On retrouve ton billet…</div>
+
+    <div id="tkNone" class="card tk-none" hidden>
+      <p class="eyebrow">Laissez-Passer</p>
+      <h1 class="h2">Billet introuvable</h1>
+      <p class="lead">Ce lien est incomplet ou n’est plus valable. Ouvre le bouton « Afficher mon Laissez-Passer » de ton email de confirmation, ou retrouve tes billets dans ton compte.</p>
+      <div class="row"><a class="btn" href="compte.html#billets">Mes billets <span class="ar">→</span></a><a class="btn ghost" href="infos.html#contact">Contacter l’équipe</a></div>
+    </div>
+
+    <div id="tkOk" hidden>
+      <header class="tk-head">
+        <p class="eyebrow">Ton Laissez-Passer</p>
+        <h1 class="h2" id="tkTitle">C’est ton billet</h1>
+        <p class="mute" id="tkSub"></p>
+      </header>
+      <div id="tkCard"></div>
+      <div class="tk-acts">
+        <button type="button" class="tk-a" id="tkQr"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg><b>QR plein écran</b><small>Pour le scan</small></button>
+        <button type="button" class="tk-a" id="tkDl"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><b>Télécharger</b><small>Image du billet</small></button>
+        <button type="button" class="tk-a" id="tkCal"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><b>Agenda</b><small>Rappel la veille</small></button>
+        <a class="tk-a" href="batiment.html"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Le bâtiment</b><small>Plan 3D</small></a>
+      </div>
+      <p class="note" id="tkMsg" role="status"></p>
+
+      <section class="tk-day" aria-labelledby="tkDayT">
+        <h2 class="h3" id="tkDayT">Le jour J, en 4 étapes</h2>
+        <ol class="tk-steps">
+          <li><b>Arrive dans ton créneau</b><span id="tkSlot">Les entrées sont échelonnées : jamais plus de 650 personnes dans le bâtiment.</span></li>
+          <li><b>Billet + pièce d’identité</b><span>Ce QR code sur ton téléphone (ou imprimé) et une pièce d’identité au même nom. 18 ans et plus.</span></li>
+          <li><b>Récupère ton bracelet</b><span>Au Poste de Contrôle, ton billet devient un bracelet nominatif : sorties et retours libres.</span></li>
+          <li><b>L’adresse arrive par email</b><span>Le lieu reste secret jusqu’à l’annonce. Tu la reçois en premier sur l’adresse de ton billet.</span></li>
+        </ol>
+        <p class="mute small">Une question ? <a class="tlink" href="infos.html#faq">FAQ</a> · <a class="tlink" href="infos.html#contact">Nous écrire</a></p>
+      </section>
+      <canvas id="tkCv" width="1200" height="560" hidden></canvas>
+    </div>
+  </div>
+</section>

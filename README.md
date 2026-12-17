@@ -20,8 +20,9 @@ Festival fictif : aucun paiement réel n’est effectué sur ce site.
 | Billetterie : pass, créneau d’arrivée limité, Laissez-Passer avec QR code | Boutique : commandes, fiche commande, statuts (le client est prévenu par email) |
 | Boutique : 11 produits, tailles, stock en direct | Stock : ventes, stock restant, alerte stock bas, stock modifiable |
 | Panier complet : panier → livraison → paiement (simulé) → confirmation | Expériences : réservations, résultats de la battle, modération du mur |
-| Compte visiteur : inscription confirmée par email, mot de passe oublié, suivi des commandes, suppression du compte | Messages : réponse par email, marqués « traités » |
+| Mon compte : accueil avec billet « wallet », compte à rebours et check-list, billets (QR plein écran, agenda, téléchargement), suivi des commandes, programme, réglages | Messages : réponse par email, marqués « traités » |
 | Ateliers à réserver, vote de la battle, mur de tags en direct | Newsletter et comptes inscrits, exports CSV, données de démonstration |
+| Pages ouvertes depuis les emails : billet (`billet.html`), suivi et annulation de commande (`commande.html`), désinscription en un clic |
 | Contact, newsletter, espace presse, RGPD, cookies, accessibilité | Connexion réservée aux emails de la table `admins` |
 
 ## Emails automatiques
@@ -29,10 +30,10 @@ Festival fictif : aucun paiement réel n’est effectué sur ce site.
 | Quand | Qui reçoit | Envoyé par |
 |---|---|---|
 | Création de compte, mot de passe oublié | Le visiteur | Supabase Auth (SMTP Brevo) |
-| Achat d’un billet | L’acheteur (Laissez-Passer) | Edge Function `notifier` + Brevo |
-| Commande boutique | Le client + l’équipe | Edge Function `notifier` + Brevo |
+| Achat d’un billet | L’acheteur : Laissez-Passer en PDF joint + lien vers son billet | Edge Function `notifier` + Brevo |
+| Commande boutique | Le client (reçu PDF joint + lien de suivi) et l’équipe | Edge Function `notifier` + Brevo |
 | Changement de statut d’une commande | Le client | Edge Function `notifier` + Brevo |
-| Inscription newsletter | L’inscrit | Edge Function `notifier` + Brevo |
+| Inscription newsletter | L’inscrit (avec lien de désinscription en un clic) | Edge Function `notifier` + Brevo |
 | Message de contact | L’expéditeur (accusé) + l’équipe | Edge Function `notifier` + Brevo |
 
 ## Technologies
@@ -48,6 +49,7 @@ Festival fictif : aucun paiement réel n’est effectué sur ce site.
 - Un visiteur peut créer une commande, mais ne peut lire que **ses** commandes. Les messages et la newsletter ne sont lisibles que par l’équipe.
 - Les créneaux de la billetterie sont affichés via une vue publique qui ne contient aucune donnée personnelle.
 - L’Edge Function relit toujours la ligne en base avant d’envoyer un email et note l’envoi : impossible d’envoyer deux fois ou un faux email.
+- Chaque billet, commande et inscription a un jeton secret (UUID). Les liens des emails contiennent ce jeton : ils ouvrent le billet ou le suivi sur n’importe quel appareil, sans exposer le reste de la base (fonctions `billet_public`, `commande_publique`, `annuler_commande`, `desinscription`).
 - Les mots de passe sont gérés par Supabase Auth (hachés, jamais visibles, même par l’équipe).
 
 ## Structure

@@ -237,7 +237,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;margin
    ====================================================================== */
 body{--acc:#A47BFF;--acc-rgb:139,83,254;--on:#0E0E0E}
 [data-page=programme],[data-page=billetterie]{--acc:#39FF14;--acc-rgb:57,255,20}
-[data-page=experiences],[data-page=boutique],[data-page=panier]{--acc:#FF3D94;--acc-rgb:249,26,127}
+[data-page=experiences],[data-page=boutique],[data-page=panier],[data-page=commande]{--acc:#FF3D94;--acc-rgb:249,26,127}
 [data-page=infos],[data-page=confidentialite]{--acc:#F2F0EB;--acc-rgb:242,240,235}
 :root{--bg2:#151319;--bg3:#1E1B24;--line:rgba(242,240,235,.11);--acc-rgb:139,83,254;--line2:rgba(139,83,254,.5);--r:14px}
 body,body[data-page]{--line2:rgba(var(--acc-rgb),.5)}
@@ -431,3 +431,10 @@ html{overflow-x:clip}
 .acc-sent .si.big{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(var(--acc-rgb),.16)}
 .acc-sent .si.big svg{width:28px;height:28px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linejoin:round}
 .acc-adm{width:100%;margin:14px 0 0}
+button.tlink{border:0;padding:0;background-color:transparent;font:inherit;font-weight:600;cursor:pointer}
+/* correctifs mobile : menu plein écran, toasts lisibles, onglets du compte */
+#toast{width:max-content;max-width:calc(100vw - 32px)}
+@media(max-width:1060px){.menu{bottom:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:max(28px,env(safe-area-inset-bottom))}}
+.acc-seg button{white-space:nowrap}
+@media(max-width:400px){.acc-seg button{font-size:13.5px;padding-left:8px;padding-right:8px}}
+@media(max-width:1060px){html.menu-lock{overflow:hidden}}

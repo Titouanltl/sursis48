@@ -11,8 +11,8 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=31ae381f">
-<link rel="stylesheet" href="css/pages.css?v=2618408b">
+<link rel="stylesheet" href="css/site.css?v=7aa3be82">
+<link rel="stylesheet" href="css/pages.css?v=9329679f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SURSIS // 48">
 <meta property="og:title" content="Mon compte — SURSIS // 48">
@@ -30,55 +30,111 @@
 <div class="acts"><button class="pill" id="openPlan" type="button"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="lg">Mon programme</span><span class="sm-only" aria-hidden="true">Prog.</span> <i id="planCount">0</i></button><button class="pill cart" id="openCart" type="button" aria-label="Mon panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i data-cartn>0</i></button><button class="pill acc" id="openAcc" type="button" aria-label="Mon compte"><span class="av" id="accAv" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg></span><span class="lg" id="accLbl">Connexion</span></button><a class="btn sm hide-m" href="billetterie.html">Billets <span class="ar">→</span></a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button></div>
 </div></header>
 <main id="main">
-<section class="sec co-page acc-page">
+<section class="me-page">
+  <div class="me-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="crumb"><a href="index.html">Accueil</a> / Mon compte</p>
 
-    <div class="acc-out card" id="accOutBox" hidden>
-      <p class="eyebrow">Mon compte</p>
-      <h1 class="h2">Tes billets, tes commandes, ton programme</h1>
-      <p class="lead">Connecte-toi pour suivre tes commandes, retrouver tes Laissez-Passer sur tous tes appareils et recevoir l’adresse du bâtiment en premier.</p>
-      <div class="row"><button type="button" class="btn" data-acc="in">Se connecter <span class="ar">→</span></button><button type="button" class="btn ghost" data-acc="new">Créer un compte</button></div>
-      <p class="note">Sans compte, tes billets et commandes restent visibles sur cet appareil, juste en dessous.</p>
-    </div>
-
-    <header class="acc-head" id="accHead" hidden>
-      <span class="av big on" id="ahAv"></span>
-      <div><p class="eyebrow">Mon compte</p><h1 class="h2" id="ahName"></h1><p class="mute" id="ahMail"></p></div>
-    </header>
-
-    <nav class="acc-tabs" aria-label="Sections du compte">
-      <a href="#commandes" data-t="commandes">Commandes <i id="nC">0</i></a>
-      <a href="#billets" data-t="billets">Billets <i id="nB">0</i></a>
-      <a href="#programme" data-t="programme">Programme <i id="nP">0</i></a>
-      <a href="#parametres" data-t="parametres" id="tParam">Paramètres</a>
-    </nav>
-
-    <section class="acc-sec" id="commandes" aria-labelledby="hC"><h2 class="h3" id="hC">Mes commandes boutique</h2><div class="orders" id="myOrders"></div></section>
-    <section class="acc-sec" id="billets" aria-labelledby="hB"><h2 class="h3" id="hB">Mes Laissez-Passer</h2><div class="orders" id="myTix"></div></section>
-    <section class="acc-sec" id="programme" aria-labelledby="hP"><h2 class="h3" id="hP">Mon programme et mes réservations</h2><div id="myPlan"></div></section>
-    <section class="acc-sec" id="parametres" aria-labelledby="hS"><h2 class="h3" id="hS">Paramètres</h2>
-      <div class="set-g">
-        <form class="card set" id="fName"><h3>Mon nom</h3><div class="field"><label for="stNom">Prénom et nom</label><input class="inp" id="stNom" maxlength="40" autocomplete="name"></div><button class="btn sm">Enregistrer</button></form>
-        <div class="card set"><h3>Alerte adresse</h3><p class="mute small">Reçois l’adresse du bâtiment par email dès qu’elle est annoncée.</p><label class="sw2"><input type="checkbox" id="stNews"><span></span>M’envoyer l’adresse</label></div>
-        <form class="card set" id="fPw" data-online><h3>Mot de passe</h3><div class="field"><label for="stPw">Nouveau mot de passe</label><input class="inp" id="stPw" type="password" minlength="8" autocomplete="new-password"></div><button class="btn sm">Changer</button></form>
-        <div class="card set danger"><h3>Mon compte</h3><p class="mute small">La suppression efface ton compte et ton profil. Tes commandes restent archivées sans ton nom pour la comptabilité.</p><div class="row"><button type="button" class="btn ghost sm" id="stOut">Se déconnecter</button><button type="button" class="acc-del" id="stDel">Supprimer mon compte</button></div></div>
+    <!-- ===== Pas connecté ===== -->
+    <div class="me-out" id="meOut" hidden>
+      <div class="me-out-l">
+        <p class="eyebrow">Mon compte</p>
+        <h1 class="me-h1">Ton festival,<br><em>au même endroit.</em></h1>
+        <ul class="me-perks">
+          <li><span><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/></svg></span><div><b>Tes billets et leur QR code</b><small>Sur tous tes appareils, prêts pour le scan.</small></div></li>
+          <li><span><svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4zM3 8v8l9 4 9-4V8M12 12v8"/></svg></span><div><b>Le suivi de tes commandes</b><small>Préparation, expédition, retrait : tout est là.</small></div></li>
+          <li><span><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg></span><div><b>Ton programme perso</b><small>Tes artistes et tes ateliers, heure par heure.</small></div></li>
+          <li><span><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>L’adresse en avant-première</b><small>Tu la reçois avant tout le monde.</small></div></li>
+        </ul>
+        <div class="row"><button type="button" class="btn" data-acc="new">Créer mon compte <span class="ar">→</span></button><button type="button" class="btn ghost" data-acc="in">J’ai déjà un compte</button></div>
+        <p class="note">Gratuit, 30 secondes, supprimable à tout moment.</p>
       </div>
-      <p class="acc-err" id="stErr" role="alert"></p>
+      <div class="me-out-r" aria-hidden="true"><div class="me-demo" id="meDemo"></div></div>
+    </div>
+    <section class="me-device" id="meDevice" hidden aria-labelledby="meDevT">
+      <h2 class="h3" id="meDevT">Sur cet appareil</h2>
+      <p class="mute small">Achetés sans être connecté·e : ils restent visibles ici et dans ton email de confirmation.</p>
+      <div class="me-list" id="meDevList"></div>
     </section>
+
+    <!-- ===== Connecté ===== -->
+    <div class="me-in" id="meIn" hidden>
+      <header class="me-hero">
+        <span class="me-av" id="meAv"></span>
+        <div class="me-hi"><p class="me-kick">Mon compte</p><h1 id="meHi"></h1><p class="mute" id="meMail"></p></div>
+        <div class="me-cd" id="meCd"></div>
+      </header>
+
+      <div class="me-grid">
+        <nav class="me-nav" aria-label="Sections de mon compte">
+          <a href="#accueil" data-t="accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a>
+          <a href="#billets" data-t="billets"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/></svg><span>Billets</span><i id="nB"></i></a>
+          <a href="#commandes" data-t="commandes"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Commandes</span><i id="nC"></i></a>
+          <a href="#programme" data-t="programme"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>Programme</span><i id="nP"></i></a>
+          <a href="#reglages" data-t="reglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Réglages</span></a>
+          <a href="admin.html" class="me-adm" id="meAdm" hidden><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 7h6V4h-6z"/></svg><span>Espace organisateur</span></a>
+        </nav>
+
+        <div class="me-panels">
+          <section class="me-p" data-p="accueil" aria-label="Accueil">
+            <div class="me-next" id="meNext"></div>
+            <div class="me-row2">
+              <div class="card me-check" id="meCheck"></div>
+              <div class="me-col">
+                <div class="card me-mini" id="meLastOrder"></div>
+                <div class="card me-mini" id="meSoon"></div>
+              </div>
+            </div>
+            <nav class="me-quick" aria-label="Raccourcis">
+              <a href="batiment.html"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"/></svg>Plan 3D</a>
+              <a href="programme.html"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Programme</a>
+              <a href="infos.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Infos pratiques</a>
+              <a href="boutique.html"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Boutique</a>
+            </nav>
+          </section>
+
+          <section class="me-p" data-p="billets" aria-labelledby="hB" hidden>
+            <div class="me-ph"><h2 class="h3" id="hB">Mes Laissez-Passer</h2><a class="btn sm ghost" href="billetterie.html">Ajouter un billet</a></div>
+            <div class="me-passes" id="mePasses"></div>
+            <p class="note">Un billet acheté avec une autre adresse ? Ouvre le lien « Afficher mon Laissez-Passer » de son email : il s’ajoute à cet appareil.</p>
+          </section>
+
+          <section class="me-p" data-p="commandes" aria-labelledby="hC" hidden>
+            <div class="me-ph"><h2 class="h3" id="hC">Mes commandes</h2><a class="btn sm ghost" href="boutique.html">Boutique</a></div>
+            <div class="me-list" id="meOrders"></div>
+          </section>
+
+          <section class="me-p" data-p="programme" aria-labelledby="hP" hidden>
+            <div class="me-ph"><h2 class="h3" id="hP">Mon programme</h2><a class="btn sm ghost" href="programme.html">Modifier</a></div>
+            <div id="mePlan"></div>
+          </section>
+
+          <section class="me-p" data-p="reglages" aria-labelledby="hS" hidden>
+            <div class="me-ph"><h2 class="h3" id="hS">Réglages</h2></div>
+            <div class="me-set">
+              <h3>Profil</h3>
+              <form class="me-row" id="fName"><div><b>Prénom et nom</b><small>Affiché sur tes billets et tes commandes.</small></div><div class="me-ctl"><input class="inp" id="stNom" maxlength="40" autocomplete="name" aria-label="Prénom et nom"><button class="btn sm">Enregistrer</button></div></form>
+              <div class="me-row"><div><b>Email</b><small id="stMailNote">Ton identifiant de connexion.</small></div><div class="me-ctl"><span class="me-val" id="stMail"></span></div></div>
+            </div>
+            <div class="me-set">
+              <h3>Notifications</h3>
+              <label class="me-row me-sw"><div><b>Alerte adresse</b><small>Reçois l’adresse du bâtiment par email dès qu’elle est annoncée.</small></div><span class="sw2"><input type="checkbox" id="stNews"><span></span></span></label>
+            </div>
+            <div class="me-set" data-online>
+              <h3>Sécurité</h3>
+              <form class="me-row" id="fPw"><div><b>Mot de passe</b><small>8 caractères minimum.</small></div><div class="me-ctl"><input class="inp" id="stPw" type="password" minlength="8" autocomplete="new-password" placeholder="Nouveau mot de passe" aria-label="Nouveau mot de passe"><button class="btn sm">Changer</button></div></form>
+            </div>
+            <div class="me-set">
+              <h3>Session</h3>
+              <div class="me-row"><div><b>Se déconnecter</b><small>Tes billets restent dans ton compte.</small></div><div class="me-ctl"><button type="button" class="btn ghost sm" id="stOut">Se déconnecter</button></div></div>
+              <div class="me-row danger"><div><b>Supprimer mon compte</b><small>Efface ton compte et ton profil. Les commandes restent archivées sans ton nom, pour la comptabilité.</small></div><div class="me-ctl"><button type="button" class="acc-del" id="stDel">Supprimer</button></div></div>
+            </div>
+            <p class="acc-err" id="stErr" role="alert"></p>
+          </section>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
-
-<div class="modal" id="od" role="dialog" aria-modal="true" aria-labelledby="odT">
-  <button class="x close" data-close aria-label="Fermer">✕</button>
-  <div class="mb">
-    <h3 id="odT"></h3>
-    <p class="mute" id="odS"></p>
-    <div class="od-g"><canvas id="odQr" width="220" height="220" aria-label="QR code de la commande"></canvas><div id="odL"></div></div>
-    <div class="row"><button class="btn" type="button" id="odDl">Télécharger le reçu</button><button type="button" class="btn ghost" data-close>Fermer</button></div>
-    <p class="note" id="odM"></p>
-  </div>
-</div>
 
 </main>
 <footer class="ft"><div class="glow"></div><div class="wrap">
@@ -115,10 +171,10 @@
 </div>
 <div class="curtain" id="curtain" aria-hidden="true"><img src="img/logo/logo-lime.webp" alt=""></div>
 <script src="js/config.js?v=c0398f92"></script>
-<script src="js/backend.js?v=5ad4dabe"></script>
+<script src="js/backend.js?v=0d396e42"></script>
 <script src="js/data.js?v=9ad23e83"></script>
 <script src="js/qrcode.js?v=fbb6b69b"></script>
-<script src="js/site.js?v=b3498777"></script>
-<script src="js/compte.js?v=b1ed94dd"></script>
+<script src="js/site.js?v=6865b36a"></script>
+<script src="js/compte.js?v=5002e66c"></script>
 </body>
 </html>

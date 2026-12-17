@@ -5,29 +5,12 @@
   const cart = Object.fromEntries(ALL.map(p => [p.id, 0]));
   let occ = {}, slot = D.ENTRIES[0];
 
-  function drawTicket(t) {
-    const cv = $('ticket'), c = cv.getContext('2d'), W = 1200, H = 560;
-    const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#1d1033'); g.addColorStop(1, '#0E0E0E');
-    c.fillStyle = g; c.fillRect(0, 0, W, H);
-    const rg = c.createRadialGradient(240, 170, 10, 240, 170, 420); rg.addColorStop(0, 'rgba(139,83,254,.45)'); rg.addColorStop(1, 'rgba(139,83,254,0)'); c.fillStyle = rg; c.fillRect(0, 0, W, H);
-    c.strokeStyle = 'rgba(139,83,254,.6)'; c.lineWidth = 2; c.strokeRect(14, 14, W - 28, H - 28);
-    c.setLineDash([10, 10]); c.strokeStyle = 'rgba(242,240,235,.25)'; c.beginPath(); c.moveTo(820, 50); c.lineTo(820, H - 50); c.stroke(); c.setLineDash([]);
-    const lg = new Image(); lg.src = 'img/logo/logo-lime.webp';
-    const fin = () => {
-      c.drawImage(lg, 50, 60, 170, 170 * lg.naturalHeight / Math.max(1, lg.naturalWidth));
-      c.fillStyle = '#A47BFF'; c.font = '600 22px Ins, sans-serif'; c.fillText('LAISSEZ-PASSER', 260, 96);
-      c.fillStyle = '#F2F0EB'; c.font = '700 44px Unb, sans-serif'; c.fillText(t.name.slice(0, 22), 260, 150);
-      c.fillStyle = '#A9A4B5'; c.font = '500 23px Ins, sans-serif'; const full = t.items.map(i => i.q + '× ' + i.n).join(' · '); let it = full; while (c.measureText(it).width > 520 && it.length > 4) it = it.slice(0, -2); if (it !== full) it = it.trim() + '…'; c.fillText(it, 260, 196);
-      if (t.slot !== '' && t.slot != null) { c.fillStyle = '#39FF14'; c.font = '600 26px Ins, sans-serif'; c.fillText('Arrivée · ' + D.dl(+t.slot) + ' ' + D.hm(+t.slot), 260, 244); }
-      c.fillStyle = '#A9A4B5'; c.font = '500 22px Ins, sans-serif'; c.fillText('SURSIS // 48 · ' + D.DATES + ' · Nantes', 50, H - 96); c.fillText('N° ' + t.id + ' · ' + t.total + ' € · démonstration', 50, H - 60);
-      const q2 = document.createElement('canvas'); q2.width = q2.height = 300; U.drawQR(q2, 'SURSIS48//' + t.id + '//' + t.name, 270, '#0E0E0E', '#F2F0EB'); c.drawImage(q2, 1010 - 150, H / 2 - 150);
-    };
-    lg.complete ? fin() : lg.onload = fin;
-  }
   function showTicket(t) {
     $('coForm').hidden = true; $('coDone').hidden = false; $('tMsg').textContent = '';
-    document.fonts.load('700 44px Unb').then(() => drawTicket(t), () => drawTicket(t));
+    U.drawTicket($('ticket'), t);
     $('tDl').onclick = async () => { const blob = await new Promise(r => $('ticket').toBlob(r, 'image/png')); saveBlob(blob, 'laissez-passer-sursis48-' + t.id + '.png', $('tMsg'), 'Laissez-Passer enregistré.'); };
+    $('tOpen').href = U.link('billet.html', t.id, t.k);
+    $('tCal').onclick = () => saveBlob(U.ics(t), 'sursis48-' + t.id + '.ics', $('tMsg'), 'Ajouté : ouvre le fichier pour l’enregistrer dans ton agenda.');
     openEl($('co'));
   }
 
@@ -61,15 +44,15 @@
     });
     $('cf').addEventListener('submit', e => {
       e.preventDefault(); const id = 'S48-' + uid().slice(0, 5).toUpperCase(), pl = places(), sl = pl ? slot : '';
-      const t = { id, name: $('cName').value.trim(), items: ALL.filter(p => cart[p.id]).map(p => ({ n: p.n, q: cart[p.id] })), total: ALL.reduce((s, p) => s + cart[p.id] * p.p, 0), slot: sl, at: new Date().toISOString() };
+      const t = { id, k: U.newKey(), name: $('cName').value.trim(), items: ALL.filter(p => cart[p.id]).map(p => ({ n: p.n, q: cart[p.id] })), total: ALL.reduce((s, p) => s + cart[p.id] * p.p, 0), slot: sl, at: new Date().toISOString() };
       T.add(t);
       const mail = $('cMail').value.trim().toLowerCase();
-      getDb().then(db => { if (db) db.doc('commandes/' + id).set({ nom: t.name, email: mail, items: t.items, total: t.total, slot: pl ? sl : null, places: pl, at: t.at }).catch(() => { }); });
+      getDb().then(db => { if (db) db.doc('commandes/' + id).set({ nom: t.name, email: mail, items: t.items, total: t.total, slot: pl ? sl : null, places: pl, at: t.at, jeton: t.k }).catch(() => { }); });
       ALL.forEach(p => cart[p.id] = 0); upd(); e.target.reset(); showTicket(t); toast('Laissez-Passer créé : retrouve-le dans « Mes billets ».');
     });
     upd();
     getDb().then(db => { if (!db) return; db.collection('commandes').onSnapshot(s => { const o = {}; s.docs.forEach(d => { const v = d.data() || {}; if (typeof v.slot === 'number' && typeof v.places === 'number') o[v.slot] = (o[v.slot] || 0) + Math.max(0, Math.min(D.ECAP, v.places)); }); occ = o; drawS(); }, () => { }); });
-    const fromHash = d => { const m = location.hash.match(/^#t=(.+)$/); if (m) { const t = T.all().find(x => x.id === decodeURIComponent(m[1])); if (t) setTimeout(() => showTicket(t), d); } };
+    const fromHash = d => { const m = location.hash.match(/^#t=(.+)$/); if (m) { const t = T.all().find(x => x.id === decodeURIComponent(m[1])); if (t) location.replace(U.link('billet.html', t.id, t.k)); } };
     fromHash(500); addEventListener('hashchange', () => fromHash(0));
     const hp = location.hash.slice(1); if (D.PASSES.some(p => p.id === hp)) { cart[hp] = 1; upd(); }
   }));

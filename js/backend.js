@@ -44,7 +44,7 @@
       get() { try { return JSON.parse(localStorage.getItem(K)); } catch (_) { return null; } },
       set(v) { try { v ? localStorage.setItem(K, JSON.stringify(v)) : localStorage.removeItem(K); } catch (_) { } }
     };
-    const back = () => location.origin + location.pathname.replace(/[^/]*$/, '') + 'index.html';
+    const back = () => location.origin + location.pathname.replace(/[^/]*$/, '') + 'compte.html';
     const listeners = [], emit = () => listeners.forEach(f => { try { f(); } catch (e) { console.warn(e); } });
     async function call(path, opt = {}, bearer) {
       const r = await fetch(url + path, { ...opt, headers: { apikey: key, 'Content-Type': 'application/json', ...(bearer ? { Authorization: 'Bearer ' + bearer } : {}), ...(opt.headers || {}) } });
@@ -97,6 +97,8 @@
       async setName(nom) { const s = S.get(), t = await token(); if (!t) return; await call(`/rest/v1/profils?id=eq.${s.user.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ nom }) }, t).catch(() => { }); s.prof = { ...(s.prof || {}), nom }; S.set(s); emit(); },
       async signOut() { const t = await token(); if (t) fetch(url + '/auth/v1/logout', { method: 'POST', headers: { apikey: key, Authorization: 'Bearer ' + t } }).catch(() => { }); S.set(null); emit(); },
       async deleteAccount() { const t = await token(); if (!t) throw new Error('Reconnecte-toi pour supprimer ton compte.'); await call('/rest/v1/rpc/supprimer_mon_compte', { method: 'POST', body: '{}' }, t); S.set(null); emit(); },
+      /* fonctions publiques de la base (lien d'un billet, suivi de commande, désinscription) */
+      async rpc(name, args) { const t = await token(); return call('/rest/v1/rpc/' + name, { method: 'POST', body: JSON.stringify(args || {}) }, t || key); },
       async mine(table) { const s = S.get(), t = await token(); if (!t) return []; return call(`/rest/v1/${table}?user_id=eq.${s.user.id}&select=*&order=at.desc`, {}, t).catch(() => []); },
       /* retour d’un lien reçu par email (#access_token=…&type=signup|recovery) */
       async fromLink() {

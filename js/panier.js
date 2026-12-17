@@ -117,7 +117,7 @@
     const d = draft(), t = totals(), id = 'B48-' + uid().slice(0, 6).toUpperCase(), at = new Date().toISOString();
     const items = L.map(l => ({ sku: l.sku, n: l.n, v: l.v || '', q: l.q, p: l.pu }));
     const livraison = d.mode === 'home' ? { mode: 'home', adresse: d.adresse, cp: d.cp, ville: d.ville } : { mode: 'pickup' };
-    const o = { id, client: { nom: d.nom, email: d.email, tel: d.tel || '' }, livraison, items, sousTotal: t.sub, remise: t.disc, promo: promo ? promo.code : '', port: t.sp, total: t.tot, statut: 'payée', paiement: (pay() === 'paypal' ? 'PayPal' : 'Carte') + ' (démonstration)', at };
+    const o = { id, client: { nom: d.nom, email: d.email, tel: d.tel || '' }, livraison, items, sousTotal: t.sub, remise: t.disc, promo: promo ? promo.code : '', port: t.sp, total: t.tot, statut: 'payée', paiement: (pay() === 'paypal' ? 'PayPal' : 'Carte') + ' (démonstration)', at, jeton: U.newKey() };
     let saved = false;
     try {
       const db = await getDb();
@@ -143,13 +143,10 @@
       + (o.remise ? `<div class="sum-r mute"><span>Remise ${esc(o.promo)}</span><span>− ${eur(o.remise)}</span></div>` : '')
       + `<div class="sum-r mute"><span>Livraison</span><span>${o.port ? eur(o.port) : 'Gratuite'}</span></div><div class="sum-t"><span>Total</span><b>${eur(o.total)}</b></div>`;
     U.drawQR($('odQr'), 'SURSIS48//BOUTIQUE//' + o.id, 220, '#0E0E0E', '#F2F0EB');
-    $('dMail').textContent = `Un email de confirmation part à ${o.client.email}. Pense à regarder tes spams.`;
+    $('dMail').textContent = `Un email de confirmation avec ton reçu en PDF part à ${o.client.email}. Pense à regarder tes spams.`;
     $('odM').textContent = '';
-    $('odDl').onclick = () => {
-      const T = ['SURSIS // 48 — Reçu de commande (démonstration)', '', 'Commande : ' + o.id, 'Date : ' + new Date(o.at).toLocaleString('fr-FR'), 'Client : ' + o.client.nom + ' <' + o.client.email + '>', 'Livraison : ' + (o.livraison.mode === 'home' ? `${o.livraison.adresse}, ${o.livraison.cp} ${o.livraison.ville}` : 'retrait sur place, comptoir Reliques'), 'Paiement : ' + o.paiement, '',
-        ...o.items.map(i => `${i.q} x ${i.n}${i.v ? ' (' + i.v + ')' : ''} : ${eur(i.p * i.q)}`), '', 'Sous-total : ' + eur(o.sousTotal), ...(o.remise ? ['Remise ' + o.promo + ' : -' + eur(o.remise)] : []), 'Livraison : ' + (o.port ? eur(o.port) : 'gratuite'), 'TOTAL TTC : ' + eur(o.total), '', 'Projet étudiant MyDigitalSchool Nantes : aucun paiement réel.'];
-      saveBlob(new Blob([T.join('\n')], { type: 'text/plain;charset=utf-8' }), 'recu-' + o.id + '.txt', $('odM'), 'Reçu enregistré.');
-    };
+    $('dTrack').href = U.link('commande.html', o.id, o.jeton);
+    $('odDl').onclick = () => window.open(U.link('commande.html', o.id, o.jeton) + '#imprimer', '_blank');
   }
 
   document.addEventListener('DOMContentLoaded', () => safe(() => {

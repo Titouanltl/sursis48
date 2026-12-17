@@ -312,3 +312,10 @@ create trigger email_auto after update on public.suivi_commandes
 --    Authentication > Users) à l'équipe, puis relance cette ligne seule.
 -- ---------------------------------------------------------------------
 -- insert into public.admins (email) values ('ton.email@exemple.fr'), ('email.de.matheo@exemple.fr');
+
+-- ---------------------------------------------------------------------
+-- 8. Liens des emails (migration 2, déjà appliquée en ligne) :
+--    voir supabase/migrations/02_liens_emails.sql
+--    jetons secrets + fonctions billet_public, commande_publique,
+--    annuler_commande, desinscription.
+-- ---------------------------------------------------------------------

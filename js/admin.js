@@ -12,6 +12,9 @@
   const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 6e4); return m < 1 ? 'à l’instant' : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.round(m / 60)} h` : `il y a ${Math.round(m / 1440)} j`; };
   const bar = (label, v, max, sub) => `<div class="db-r"><span>${esc(label)}</span><span class="db-g"><i style="--w:${max ? Math.min(100, v / max * 100).toFixed(1) : 0}%"></i></span><b>${sub ?? v}</b></div>`;
   const kpis = a => a.map(([n, v, s]) => `<div class="kpi card"><b>${esc(String(v))}</b><span>${n}</span>${s ? `<small>${s}</small>` : ''}</div>`).join('');
+  /* sur mobile, chaque cellule affiche le titre de sa colonne (les en-têtes de tableau sont masqués) */
+  const labelRows = () => document.querySelectorAll('.tr.th').forEach(th => { const hs = [...th.children].map(x => x.textContent.trim()); let r = th.nextElementSibling; while (r && r.classList.contains('tr') && !r.classList.contains('th')) { [...r.children].forEach((c, i) => { if (i && hs[i] && !c.dataset.l) c.dataset.l = hs[i]; }); r = r.nextElementSibling; } });
+  let lblT = 0; new MutationObserver(() => { clearTimeout(lblT); lblT = setTimeout(labelRows, 30); }).observe(document.documentElement, { childList: true, subtree: true });
   const tbl = (cls, head, rows, empty) => `<div class="tr th ${cls}">${head.map(h => `<span>${h}</span>`).join('')}</div>` + (rows.length ? rows.join('') : `<div class="tr"><span class="mute">${empty}</span></div>`);
   const sortAt = a => a.slice().sort((x, y) => String(y.at || y.cree_le).localeCompare(String(x.at || x.cree_le)));
   const badge = s => `<span class="badge st-${esc(s)}">${LBL[s] || esc(s)}</span>`;
